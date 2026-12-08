@@ -1,0 +1,2869 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hệ Thống Thi & Ôn Tập Trắc Nghiệm Môn Pháp Luật (87 Câu)</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --indigo: #4f46e5;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --success-border: #a7f3d0;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --warning-border: #fde68a;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-soft: #1e293b;
+      --border: #273449;
+      --border-strong: #3b4c68;
+      --text: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-light: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --indigo: #6366f1;
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.14);
+      --success-border: rgba(16, 185, 129, 0.35);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --danger-border: rgba(239, 68, 68, 0.35);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.15);
+      --warning-border: rgba(245, 158, 11, 0.35);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--indigo));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .brand-title { font-weight: 800; font-size: 16px; letter-spacing: -0.01em; }
+    .brand-sub { font-size: 12px; color: var(--text-light); }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .nav-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .nav-btn:hover { background: var(--surface-soft); color: var(--text); }
+    .nav-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: rgba(37, 99, 235, 0.25);
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card + .card { margin-top: 16px; }
+
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #4f46e5 100%);
+      color: #fff;
+      border: none;
+      padding: 26px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero h1 { font-size: 24px; font-weight: 800; margin-bottom: 6px; letter-spacing: -0.02em; }
+    .hero p { opacity: 0.92; font-size: 14.5px; max-width: 720px; }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .hero-badge {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 15px 16px;
+    }
+    .stat-label { font-size: 12.5px; color: var(--text-light); font-weight: 600; }
+    .stat-val { font-size: 24px; font-weight: 800; margin-top: 4px; color: var(--text); }
+    .stat-sub { font-size: 12px; color: var(--text-light); margin-top: 2px; }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 16px;
+      margin-top: 16px;
+      align-items: start;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .code-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(37, 99, 235, 0.28);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    /* Controls & Toggles */
+    .toggle-list {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-soft);
+    }
+    .toggle-info strong { display: block; font-size: 14px; }
+    .toggle-info span { font-size: 12.5px; color: var(--text-light); }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: var(--border-strong);
+      border-radius: 999px;
+      transition: 0.2s;
+    }
+    .slider::before {
+      content: "";
+      position: absolute;
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: 0.2s;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    }
+    .switch input:checked + .slider { background: var(--primary); }
+    .switch input:checked + .slider::before { transform: translateX(20px); }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+    .field select, .field input[type="text"], .field input[type="number"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .field select:focus, .field input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-indigo { background: var(--indigo); color: #fff; }
+    .btn-indigo:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover:not(:disabled) { filter: brightness(1.06); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover:not(:disabled) { filter: brightness(1.06); }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .btn-outline:hover:not(:disabled) { background: var(--surface-soft); }
+    .btn-sm { padding: 7px 12px; font-size: 13px; border-radius: 8px; }
+
+    /* Practice Mode Cards */
+    .mode-grid {
+      display: grid;
+      gap: 10px;
+    }
+    .mode-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      transition: border-color 0.15s;
+    }
+    .mode-card:hover { border-color: var(--primary); }
+    .mode-card h4 { font-size: 14px; font-weight: 700; }
+    .mode-card p { font-size: 12.5px; color: var(--text-light); margin-top: 2px; }
+
+    /* Alert Banner */
+    .alert {
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      display: none;
+    }
+    .alert.show { display: block; }
+    .alert-warning {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border: 1px solid var(--warning-border);
+    }
+    .alert-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+    }
+    .alert-info {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(37, 99, 235, 0.25);
+    }
+
+    /* Resume Banner */
+    .resume-banner {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: var(--radius);
+      background: var(--warning-soft);
+      border: 1px solid var(--warning-border);
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .resume-banner.show { display: flex; }
+
+    /* Exam Layout */
+    .exam-header-bar {
+      position: sticky;
+      top: 63px;
+      z-index: 40;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .exam-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 15px;
+      font-variant-numeric: tabular-nums;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+    }
+    .timer-pill.urgent {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+      color: var(--danger);
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.68; } }
+
+    .exam-layout {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    /* Question Card */
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .q-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .q-num-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .q-badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 7px;
+    }
+    .q-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-light);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 7px;
+    }
+    .q-status {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .q-status.correct { background: var(--success-soft); color: var(--success); border: 1px solid var(--success-border); }
+    .q-status.wrong { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger-border); }
+    .q-status.unanswered { background: var(--warning-soft); color: var(--warning); border: 1px solid var(--warning-border); }
+
+    .q-text {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      line-height: 1.55;
+      white-space: pre-line;
+    }
+    .q-img {
+      max-width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .options-list { display: grid; gap: 9px; }
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      transition: all 0.14s ease;
+      text-align: left;
+      width: 100%;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14.5px;
+      line-height: 1.48;
+    }
+    .option-item:hover:not(.locked) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .option-item.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+    .option-item.locked { cursor: default; }
+    .option-item.reveal-correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+    }
+    .option-item.reveal-wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+      flex-shrink: 0;
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+    .option-item.selected .opt-letter {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .option-item.reveal-correct .opt-letter {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+    .option-item.reveal-wrong .opt-letter {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    .explanation-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+    .explanation-box strong { color: var(--text); }
+
+    /* Palette Sidebar */
+    .palette-card {
+      position: sticky;
+      top: 136px;
+    }
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 4px;
+      margin: 12px 0 14px;
+    }
+    .pal-btn {
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+    .pal-btn:hover { border-color: var(--primary); }
+    .pal-btn.current { outline: 2px solid var(--primary); outline-offset: 1px; }
+    .pal-btn.answered { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .pal-btn.flagged { box-shadow: inset 0 -3px 0 var(--warning); }
+    .pal-btn.res-correct { background: var(--success); color: #fff; border-color: var(--success); }
+    .pal-btn.res-wrong { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .pal-btn.res-unanswered { background: var(--warning-soft); color: var(--warning); border-color: var(--warning-border); }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-light);
+      margin-bottom: 12px;
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+    /* Result Summary Card */
+    .result-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-md);
+    }
+    .result-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .score-circle {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .score-big {
+      font-size: 42px;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1;
+    }
+    .score-den { font-size: 18px; color: var(--text-light); font-weight: 700; }
+
+    .result-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      margin: 16px 0;
+    }
+    .metric-pill {
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+    .metric-pill small { display: block; font-size: 12px; color: var(--text-light); }
+    .metric-pill strong { font-size: 19px; font-weight: 800; }
+
+    /* Filter Chips */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .chip {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* History Table */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-light);
+      background: var(--surface-soft);
+    }
+
+    /* Print Header (hidden on screen) */
+    .print-only { display: none; }
+
+    @media (max-width: 960px) {
+      .dashboard-grid, .exam-layout { grid-template-columns: 1fr; }
+      .palette-card { position: static; }
+      .exam-header-bar { top: 56px; }
+    }
+    @media (max-width: 600px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 20px; }
+      .palette-grid { grid-template-columns: repeat(5, 1fr); }
+    }
+
+    /* Clean A4 PDF Print Styles */
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      .topbar, .no-print, .palette-card, .exam-header-bar, .resume-banner, .nav-tabs, .btn, .chip-row {
+        display: none !important;
+      }
+      .print-only { display: block !important; margin-bottom: 16px; border-bottom: 2px solid #000; padding-bottom: 10px; }
+      .container { max-width: 100%; padding: 0; }
+      .exam-layout { display: block !important; }
+      .card, .q-card, .result-banner {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        margin-bottom: 12px;
+      }
+      .option-item { border: 1px solid #cbd5e1 !important; }
+      .option-item.reveal-correct { background: #e6f7ef !important; border-color: #059669 !important; }
+      .option-item.reveal-wrong { background: #fdecec !important; border-color: #dc2626 !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP NAVIGATION -->
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand" onclick="switchView('home')">
+        <div class="brand-icon">PL</div>
+        <div>
+          <div class="brand-title">Pháp Luật Đại Cương • Exam Engine</div>
+          <div class="brand-sub">Ngân hàng chuẩn 87 câu • Fisher-Yates Randomizer</div>
+        </div>
+      </div>
+      <nav class="nav-tabs">
+        <button class="nav-btn active" data-view="home" onclick="switchView('home')">Tạo đề & Luyện tập</button>
+        <button class="nav-btn" data-view="exam" onclick="switchView('exam')" id="navExamBtn">Phòng thi</button>
+        <button class="nav-btn" data-view="bank" onclick="switchView('bank')">Ngân hàng (87)</button>
+        <button class="nav-btn" data-view="history" onclick="switchView('history')">Lịch sử đề</button>
+        <button class="nav-btn" onclick="toggleTheme()" id="themeBtn" title="Đổi giao diện Sáng/Tối">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- VIEW 1: HOME / CONFIG / PRACTICE CENTER -->
+    <section id="view-home" class="view active">
+      <div class="card hero">
+        <h1>Kiểm Tra & Luyện Thi Trắc Nghiệm Môn Pháp Luật</h1>
+        <p>Hệ thống <strong>Randomized Exam Engine</strong> dùng thuật toán Fisher-Yates chuẩn để đảo câu hỏi, trộn phương án theo ID ổn định, thi thử 30 phút tự động lưu trạng thái và chấm điểm chuẩn thang 10.</p>
+        <div class="hero-badges">
+          <span class="hero-badge">87 câu hỏi gốc nguyên bản</span>
+          <span class="hero-badge">Đảo câu & Trộn đáp án độc lập</span>
+          <span class="hero-badge">Thi thử 30 phút • Chống mất bài khi F5</span>
+          <span class="hero-badge">Hỗ trợ In / Xuất PDF A4</span>
+        </div>
+      </div>
+
+      <!-- Active Exam Resume Banner -->
+      <div id="resumeBanner" class="resume-banner">
+        <div>
+          <strong id="resumeTitle">Bạn đang có một bài làm chưa nộp!</strong>
+          <div id="resumeMeta" style="font-size:13px; color:var(--text-muted); margin-top:2px;"></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary btn-sm" onclick="switchView('exam')">Tiếp tục làm bài</button>
+          <button class="btn btn-outline btn-sm" onclick="discardActiveSession()">Hủy phiên đang dở</button>
+        </div>
+      </div>
+
+      <!-- Progress Stats -->
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">Tổng ngân hàng</div>
+          <div class="stat-val">87</div>
+          <div class="stat-sub">6 chuyên đề pháp luật</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Câu đã luyện tập</div>
+          <div class="stat-val" id="statAttempted">0 / 87</div>
+          <div class="stat-sub" id="statUnattempted">Còn 87 câu chưa làm</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Kho câu cần ôn lại (Sai)</div>
+          <div class="stat-val" id="statWrong" style="color:var(--danger);">0</div>
+          <div class="stat-sub">Tự lưu qua các lần thi</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Điểm trung bình</div>
+          <div class="stat-val" id="statAvg" style="color:var(--success);">—</div>
+          <div class="stat-sub" id="statRuns">0 lượt hoàn thành</div>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <!-- LEFT: RANDOMIZED EXAM GENERATOR SETTINGS -->
+        <div class="card">
+          <div class="section-title">
+            <span>Cài đặt Tạo Đề & Thi Thử</span>
+            <span class="code-pill" id="previewCodeBadge">Mã đề: —</span>
+          </div>
+
+          <div id="configAlert" class="alert alert-warning"></div>
+
+          <div class="toggle-list">
+            <div class="toggle-row">
+              <div class="toggle-info">
+                <strong>Đảo thứ tự câu hỏi (Fisher-Yates)</strong>
+                <span>Đánh lại số thứ tự mới, giữ nguyên ID gốc để đối chiếu</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="cfgShuffleQ" checked onchange="syncConfigPreview()" />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="toggle-row">
+              <div class="toggle-info">
+                <strong>Trộn ngẫu nhiên phương án A/B/C/D</strong>
+                <span>Liên kết đáp án đúng theo ID phương án, không phụ thuộc ký tự</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="cfgShuffleO" checked onchange="syncConfigPreview()" />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="toggle-row">
+              <div class="toggle-info">
+                <strong>Tạo đề ngẫu nhiên từ ngân hàng</strong>
+                <span>Chọn ngẫu nhiên không trùng lặp khi số câu nhỏ hơn tổng ngân hàng</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="cfgRandomPick" checked onchange="syncConfigPreview()" />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="cfgCount">Số lượng câu hỏi</label>
+              <select id="cfgCount" onchange="syncConfigPreview()">
+                <option value="20">20 câu</option>
+                <option value="30">30 câu</option>
+                <option value="40" selected>40 câu (Chuẩn thi thử 30 phút)</option>
+                <option value="50">50 câu</option>
+                <option value="87">Toàn bộ 87 câu</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cfgTopic">Lọc theo chuyên đề</label>
+              <select id="cfgTopic" onchange="syncConfigPreview()"></select>
+            </div>
+            <div class="field">
+              <label for="cfgDifficulty">Mức độ khó</label>
+              <select id="cfgDifficulty" onchange="syncConfigPreview()">
+                <option value="ALL">Tất cả (Dữ liệu gốc chưa phân loại độ khó)</option>
+                <option value="easy">Nhận biết (0 câu có nhãn)</option>
+                <option value="medium">Thông hiểu (0 câu có nhãn)</option>
+                <option value="hard">Vận dụng (0 câu có nhãn)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cfgViewStyle">Kiểu hiển thị khi làm bài</label>
+              <select id="cfgViewStyle">
+                <option value="single">Từng câu một (Tập trung)</option>
+                <option value="all">Hiển thị toàn bộ đề (Cuộn trang)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="poolSummary" style="font-size:13px; color:var(--text-light); margin-bottom:14px;"></div>
+
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="startConfiguredExam(true)">⏱ Bắt đầu Thi thử 30 phút</button>
+            <button class="btn btn-indigo" onclick="startConfiguredExam(false)">🎲 Tạo đề mới (Không giới hạn giờ)</button>
+          </div>
+        </div>
+
+        <!-- RIGHT: MULTI-MODE PRACTICE CENTER -->
+        <div class="card">
+          <div class="section-title">
+            <span>Chế độ Luyện Tập Nhanh</span>
+          </div>
+          <div class="mode-grid">
+            <div class="mode-card">
+              <div>
+                <h4>Làm đề ngẫu nhiên 30 câu</h4>
+                <p>Đảo câu hỏi & trộn đáp án mới hoàn toàn, tạo mã đề riêng</p>
+              </div>
+              <button class="btn btn-outline btn-sm" onclick="startQuickMode('random30')">Bắt đầu</button>
+            </div>
+            <div class="mode-card">
+              <div>
+                <h4>Làm lại đề gần nhất</h4>
+                <p id="lastExamDesc">Chưa có đề thi nào được lưu</p>
+              </div>
+              <button class="btn btn-outline btn-sm" id="btnReplayLast" onclick="replayLastExam()" disabled>Làm lại</button>
+            </div>
+            <div class="mode-card">
+              <div>
+                <h4>Luyện tập câu đã làm sai</h4>
+                <p id="wrongModeDesc">Hiện có 0 câu sai được ghi nhận</p>
+              </div>
+              <button class="btn btn-outline btn-sm" id="btnPracticeWrong" onclick="startQuickMode('wrong')" disabled>Ôn câu sai</button>
+            </div>
+            <div class="mode-card">
+              <div>
+                <h4>Luyện tập câu chưa làm</h4>
+                <p id="unattemptedModeDesc">Còn 87 câu chưa xuất hiện trong bài nộp</p>
+              </div>
+              <button class="btn btn-outline btn-sm" id="btnPracticeUnattempted" onclick="startQuickMode('unattempted')">Làm ngay</button>
+            </div>
+            <div class="mode-card">
+              <div>
+                <h4>Luyện toàn bộ 87 câu (Đảo đề)</h4>
+                <p>Ôn phủ kín 100% ngân hàng câu hỏi không bỏ sót</p>
+              </div>
+              <button class="btn btn-outline btn-sm" onclick="startQuickMode('full87')">Làm 87 câu</button>
+            </div>
+          </div>
+
+          <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span style="font-size:12.5px; color:var(--text-light);">Quản lý dữ liệu tiến độ lưu cục bộ</span>
+            <button class="btn btn-outline btn-sm" onclick="clearWrongList()">Xóa danh sách câu sai</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: EXAM ROOM & RESULT REVIEW -->
+    <section id="view-exam" class="view">
+      <div id="examEmptyState" class="card" style="text-align:center; padding:40px 20px;">
+        <h3 style="margin-bottom:8px;">Chưa có đề thi nào đang mở</h3>
+        <p style="color:var(--text-light); margin-bottom:16px;">Hãy tạo một đề thi ngẫu nhiên mới hoặc bắt đầu bài thi thử 30 phút.</p>
+        <div class="btn-row" style="justify-content:center;">
+          <button class="btn btn-primary" onclick="startConfiguredExam(true)">⏱ Thi thử 30 phút ngay</button>
+          <button class="btn btn-outline" onclick="switchView('home')">Về cấu hình đề thi</button>
+        </div>
+      </div>
+
+      <div id="examActiveWrap" style="display:none;">
+        <!-- Printable Document Header -->
+        <div class="print-only">
+          <h2 id="printTitle">ĐỀ KIỂM TRA TRẮC NGHIỆM MÔN PHÁP LUẬT</h2>
+          <p id="printMeta" style="font-size:13px; margin-top:4px;"></p>
+        </div>
+
+        <!-- Sticky Exam Control Bar -->
+        <div class="exam-header-bar no-print">
+          <div class="exam-meta">
+            <span class="code-pill" id="examCodeDisplay">Mã đề: —</span>
+            <span class="q-tag" id="examModeLabel">Thi thử 30 phút</span>
+            <span class="q-tag" id="examProgressLabel">Đã làm: 0/40</span>
+          </div>
+          <div class="exam-meta">
+            <span class="timer-pill" id="examTimer">⏱ 30:00</span>
+            <button class="btn btn-outline btn-sm" onclick="toggleExamDisplayMode()" id="toggleDisplayBtn">Xem tất cả câu</button>
+            <button class="btn btn-outline btn-sm" onclick="window.print()">🖨 In / PDF</button>
+            <button class="btn btn-success btn-sm" id="submitExamBtn" onclick="confirmSubmitExam()">Nộp bài</button>
+          </div>
+        </div>
+
+        <!-- Result Summary (visible only AFTER submit) -->
+        <div id="resultSummaryWrap" style="display:none;"></div>
+
+        <!-- Main Exam Content + Palette -->
+        <div class="exam-layout">
+          <div>
+            <!-- Filter chips when reviewing results -->
+            <div id="reviewFilterBar" class="chip-row no-print" style="display:none;">
+              <button class="chip active" data-rfilter="all" onclick="setReviewFilter('all')">Tất cả</button>
+              <button class="chip" data-rfilter="correct" onclick="setReviewFilter('correct')">Câu đúng</button>
+              <button class="chip" data-rfilter="wrong" onclick="setReviewFilter('wrong')">Câu sai</button>
+              <button class="chip" data-rfilter="unanswered" onclick="setReviewFilter('unanswered')">Bỏ trống</button>
+            </div>
+
+            <div id="questionRenderArea"></div>
+
+            <!-- Prev / Next Navigation for single-question view -->
+            <div id="singleNavBar" class="card no-print" style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; padding:14px 18px;">
+              <button class="btn btn-outline" id="prevQBtn" onclick="stepQuestion(-1)">← Câu trước</button>
+              <button class="btn btn-outline btn-sm" id="flagQBtn" onclick="toggleFlagCurrent()">🚩 Đánh dấu xem lại</button>
+              <button class="btn btn-primary" id="nextQBtn" onclick="stepQuestion(1)">Câu tiếp →</button>
+            </div>
+          </div>
+
+          <!-- Right Sidebar: Question Palette -->
+          <aside class="card palette-card no-print">
+            <div class="section-title" style="margin-bottom:6px;">
+              <span>Danh sách câu hỏi</span>
+              <span style="font-size:12.5px; color:var(--text-light);" id="paletteCountText"></span>
+            </div>
+            <div class="legend" id="paletteLegend"></div>
+            <div class="palette-grid" id="paletteGrid"></div>
+            <div class="btn-row" style="flex-direction:column;">
+              <button class="btn btn-success" id="sidebarSubmitBtn" onclick="confirmSubmitExam()" style="width:100%;">Nộp bài & Chấm điểm</button>
+              <button class="btn btn-indigo" id="sidebarNewExamBtn" onclick="createFreshSimilarExam()" style="width:100%; display:none;">🎲 Tạo đề mới tương tự</button>
+              <button class="btn btn-outline" id="sidebarReplayBtn" onclick="replayCurrentExam()" style="width:100%; display:none;">🔁 Làm lại đúng mã đề này</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: FULL QUESTION BANK & STUDY MODE -->
+    <section id="view-bank" class="view">
+      <div class="card">
+        <div class="section-title">
+          <span>Ngân Hàng Câu Hỏi Gốc (87 Câu)</span>
+          <div class="btn-row">
+            <button class="btn btn-outline btn-sm" id="toggleBankAnsBtn" onclick="toggleBankAnswers()">👁 Hiện đáp án & lời giải</button>
+            <button class="btn btn-outline btn-sm" onclick="window.print()">🖨 In bộ đề gốc</button>
+          </div>
+        </div>
+        <div class="form-grid" style="margin-bottom:0;">
+          <div class="field">
+            <label for="bankSearch">Tìm kiếm nội dung câu hỏi hoặc ID gốc</label>
+            <input type="text" id="bankSearch" placeholder="Ví dụ: Hiến pháp, hợp đồng, 45, Q20..." oninput="renderBankView()" />
+          </div>
+          <div class="field">
+            <label for="bankTopicFilter">Lọc theo chuyên đề</label>
+            <select id="bankTopicFilter" onchange="renderBankView()"></select>
+          </div>
+        </div>
+      </div>
+      <div id="bankListArea" style="margin-top:16px;"></div>
+    </section>
+
+    <!-- VIEW 4: EXAM HISTORY -->
+    <section id="view-history" class="view">
+      <div class="card">
+        <div class="section-title">
+          <span>Lịch Sử Làm Bài & Mã Đề Đã Tạo</span>
+          <button class="btn btn-outline btn-sm" onclick="clearHistory()">Xóa lịch sử</button>
+        </div>
+        <div id="historyContainer"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* ==========================================================================
+       1. NGÂN HÀNG 87 CÂU HỎI GỐC (BẤT BIẾN - KHÔNG CHỈNH SỬA TRỰC TIẾP)
+       Định dạng thô: [id, topic, question, optionsArray, correctIndicesArray, explanation, shuffleOptions=true, type='single', image=null]
+       ========================================================================== */
+    const RAW_QUESTION_DATA = [
+      [1, "Nhà nước & Pháp luật", "Bản chất của nhà nước Cộng hòa Xã hội chủ nghĩa Việt Nam là:", [
+        "Nhà nước của giai cấp tư sản",
+        "Sự thống nhất của các giai cấp trong xã hội",
+        "Sự thống nhất của các dân tộc cùng sinh sống trên đất nước Việt Nam",
+        "Nhà nước pháp quyền xã hội chủ nghĩa của Nhân dân, do Nhân dân, vì Nhân dân"
+      ], [3], "Điều 2 Hiến pháp 2013 khẳng định Nhà nước CHXHCN Việt Nam là nhà nước pháp quyền XHCN của Nhân dân, do Nhân dân, vì Nhân dân."],
+
+      [2, "Nhà nước & Pháp luật", "Trong bộ máy nhà nước, Toà án thuộc hệ thống cơ quan:", [
+        "Cơ quan quản lý",
+        "Cơ quan hành pháp",
+        "Cơ quan tư pháp",
+        "Cơ quan lập pháp"
+      ], [2], "Theo Điều 102 Hiến pháp 2013, Tòa án nhân dân là cơ quan xét xử của nước CHXHCN Việt Nam, thực hiện quyền tư pháp."],
+
+      [3, "Nhà nước & Pháp luật", "Trong bộ máy nhà nước, Quốc hội thuộc hệ thống cơ quan:", [
+        "Cơ quan lập pháp",
+        "Cơ quan hành pháp",
+        "Cơ quan xét xử",
+        "Cơ quan tư pháp"
+      ], [0], "Điều 69 Hiến pháp 2013 quy định Quốc hội thực hiện quyền lập hiến, quyền lập pháp."],
+
+      [4, "Nhà nước & Pháp luật", "Trong bộ máy nhà nước, Chính phủ thuộc hệ thống cơ quan:", [
+        "Cơ quan tư pháp",
+        "Cơ quan hành pháp",
+        "Cơ quan xét xử",
+        "Cơ quan lập pháp"
+      ], [1], "Điều 94 Hiến pháp 2013 quy định Chính phủ là cơ quan hành chính nhà nước cao nhất, thực hiện quyền hành pháp."],
+
+      [5, "Nhà nước & Pháp luật", "Trong quy phạm pháp luật, biện pháp cưỡng chế được áp dụng đối với chủ thể vi phạm được gọi là:", [
+        "Giả định",
+        "Nội quy",
+        "Quy định",
+        "Chế tài"
+      ], [3], "Chế tài là bộ phận của quy phạm pháp luật nêu lên các biện pháp tác động (cưỡng chế) của Nhà nước đối với chủ thể không thực hiện đúng phần quy định."],
+
+      [6, "Nhà nước & Pháp luật", "Trong quy phạm pháp luật, bộ phận nêu lên cách xử sự của chủ thể được làm, không được làm hoặc buộc phải thực hiện được gọi là:", [
+        "Giả định",
+        "Chế tài",
+        "Nội quy",
+        "Quy định"
+      ], [3], "Quy định là bộ phận trung tâm của quy phạm pháp luật, chỉ rõ quy tắc xử sự: được làm gì, không được làm gì hoặc buộc phải làm gì."],
+
+      [7, "Nhà nước & Pháp luật", "Hoạt động quản lý nền kinh tế quốc dân bằng pháp luật, chính sách, kế hoạch của Nhà nước CH XHCN Việt Nam thể hiện chức năng là:", [
+        "Chức năng xã hội",
+        "Chức năng kinh tế",
+        "Chức năng chính trị",
+        "Chức năng tư tưởng"
+      ], [1], "Tổ chức và quản lý nền kinh tế quốc dân bằng pháp luật, chính sách và kế hoạch là nội dung cốt lõi của chức năng kinh tế."],
+
+      [8, "Nhà nước & Pháp luật", "Hoạt động của nhà nước CH XHCN Việt Nam nhằm tác động vào các lĩnh vực cụ thể của xã hội như: Ban hành các chính sách về giáo dục, văn hóa, y tế, lao động và việc làm, khoa học, công nghệ, giảm nghèo, phòng chống tệ nạn xã hội… thể hiện chức năng là:", [
+        "Chức năng xã hội",
+        "Chức năng tư tưởng",
+        "Chức năng kinh tế",
+        "Chức năng chính trị"
+      ], [0], "Các chính sách giáo dục, văn hóa, y tế, an sinh, lao động và phòng chống tệ nạn xã hội thuộc chức năng xã hội của Nhà nước."],
+
+      [9, "Nhà nước & Pháp luật", "Nhà nước Cộng hoà xã hội chủ nghĩa Việt Nam có số chức năng cơ bản là:", [
+        "3",
+        "4",
+        "2",
+        "5"
+      ], [2], "Theo giáo trình Pháp luật đại cương, Nhà nước có 2 nhóm chức năng cơ bản là chức năng đối nội và chức năng đối ngoại."],
+
+      [10, "Luật Hiến pháp", "Luật Hiến pháp đang có hiệu lực pháp lý hiện nay là:", [
+        "Hiến pháp 1992",
+        "Hiến pháp 2013",
+        "Hiến pháp 1980",
+        "Hiến pháp 1946"
+      ], [1], "Hiến pháp nước CHXHCN Việt Nam năm 2013 (có hiệu lực từ 01/01/2014) là bản Hiến pháp đang có hiệu lực hiện hành."],
+
+      [11, "Luật Hiến pháp", "Điều 19, Hiến pháp 2013 quy định về quyền sống của công dân là:", [
+        "Mọi người có quyền bất khả xâm phạm về chỗ ở",
+        "Mọi người có quyền bất khả xâm phạm về đời sống riêng tư",
+        "Mọi người có quyền sống. Tính mạng con người được pháp luật bảo hộ.",
+        "Mọi người có quyền bất khả xâm phạm về thân thể"
+      ], [2], "Điều 19 Hiến pháp 2013 quy định: Mọi người có quyền sống. Tính mạng con người được pháp luật bảo hộ. Không ai bị tước đoạt tính mạng trái luật."],
+
+      [12, "Luật Hiến pháp", "Điều 29, Hiến Pháp 2013 quy định về quyền biểu quyết khi Nhà nước tổ chức trưng cầu ý dân đối với:", [
+        "Công dân đủ mười lăm tuổi trở lên",
+        "Công dân mười tám tuổi",
+        "Công dân đủ mười tám tuổi trở lên",
+        "Công dân đủ mười sáu tuổi trở lên"
+      ], [2], "Điều 29 Hiến pháp 2013 quy định: Công dân đủ mười tám tuổi trở lên có quyền biểu quyết khi Nhà nước tổ chức trưng cầu ý dân."],
+
+      [13, "Luật Hiến pháp", "Điều 33, Hiếp pháp 2013 quy định: Mọi người có quyền tự do kinh doanh trong những ngành nghề mà pháp luật không cấm. Thể hiện quyền của công dân về:", [
+        "Quyền xã hội",
+        "Quyền kinh tế",
+        "Quyền văn hóa",
+        "Quyền chính trị"
+      ], [1], "Quyền tự do kinh doanh tại Điều 33 Hiến pháp 2013 thuộc nhóm quyền về kinh tế của công dân."],
+
+      [14, "Luật Hiến pháp", "Nội dung tại Điều 51, Hiến pháp 2013: “Nền kinh tế Việt Nam là nền kinh tế thị trường định hướng xã hội chủ nghĩa với nhiều hình thức sở hữu, nhiều thành phần kinh tế; kinh tế nhà nước giữ vai trò chủ đạo” thể hiện:", [
+        "Chính sách xã hội",
+        "Chính sách an ninh",
+        "Chính sách kinh tế",
+        "Chính sách văn hóa"
+      ], [2], "Điều 51 nằm trong Chương III Hiến pháp 2013, thể hiện chính sách phát triển kinh tế của Nhà nước."],
+
+      [15, "Luật Hiến pháp", "Điều 57, 58, 59, Hiến pháp năm 2013 quy định về vấn đề lao động, việc làm; chăm sóc sức khỏe nhân dân; chính sách xã hội đối với người có công, nhà ở và các chính sách an sinh xã hội. Thể hiện:", [
+        "Chính sách kinh tế",
+        "Chính sách văn hóa",
+        "Chính sách an ninh",
+        "Chính sách xã hội"
+      ], [3], "Các Điều 57, 58, 59 Hiến pháp 2013 quy định các chính sách xã hội về việc làm, y tế, người có công và an sinh xã hội."],
+
+      [16, "Luật Hiến pháp", "Điều 61, Hiến pháp 2013: “…………… là quốc sách hàng đầu nhằm nâng cao dân trí, phát triển nguồn nhân lực, bồi dưỡng nhân tài”. Từ còn thiếu ở dấu … là:", [
+        "Phát triển kinh tế",
+        "Phát triển khoa học và công nghệ",
+        "Phát triển giáo dục",
+        "Phát triển nền văn hóa Việt Nam"
+      ], [2], "Khoản 1 Điều 61 Hiến pháp 2013 quy định: Phát triển giáo dục là quốc sách hàng đầu nhằm nâng cao dân trí, phát triển nguồn nhân lực, bồi dưỡng nhân tài."],
+
+      [17, "Luật Dân sự & Người tiêu dùng", "Quan hệ nhân thân và tài sản là đối tượng điều chỉnh của ngành luật:", [
+        "Luật hành chính",
+        "Luật dân sự",
+        "Luật lao động",
+        "Luật kinh tế"
+      ], [1], "Điều 1 Bộ luật Dân sự 2015 quy định Luật Dân sự điều chỉnh các quan hệ tài sản và quan hệ nhân thân hình thành trên cơ sở bình đẳng, tự do ý chí."],
+
+      [18, "Luật Dân sự & Người tiêu dùng", "Hợp đồng thuê nhà ở là:", [
+        "Hợp đồng lao động",
+        "Luật hành chính",
+        "Hợp đồng kinh tế",
+        "Hợp đồng dân sự"
+      ], [3], "Hợp đồng thuê nhà ở là một dạng hợp đồng thuê tài sản, thuộc phạm vi điều chỉnh của hợp đồng dân sự."],
+
+      [19, "Luật Dân sự & Người tiêu dùng", "Điền từ còn thiếu vào câu sau: “ … là sự thỏa thuận giữa các bên về việc xác lập, thay đổi hoặc chấm dứt quyền, nghĩa vụ dân sự”", [
+        "Hợp đồng lao động",
+        "Hợp đồng dân sự",
+        "Hợp đồng kinh tế"
+      ], [1], "Điều 385 Bộ luật Dân sự 2015 định nghĩa hợp đồng dân sự là sự thỏa thuận giữa các bên về việc xác lập, thay đổi hoặc chấm dứt quyền, nghĩa vụ dân sự."],
+
+      [20, "Luật Lao động", "Chủ thể hợp đồng lao động với tư cách là người lao động phải có độ tuổi là", [
+        "Từ đủ 18 tuổi trở lên trường hợp đặc biệt được pháp luật quy định cụ thể tại Bộ luật Lao động.",
+        "Từ đủ 16 tuổi trở lên trường hợp đặc biệt được pháp luật quy định cụ thể tại Bộ luật Lao động.",
+        "Từ đủ 15 tuổi trở lên trừ trường hợp đặc biệt được pháp luật quy định cụ thể tại Bộ luật Lao động.",
+        "Từ đủ 17 tuổi trở lên trường hợp đặc biệt được pháp luật quy định cụ thể tại Bộ luật Lao động."
+      ], [2], "Khoản 1 Điều 3 Bộ luật Lao động 2019 quy định độ tuổi lao động tối thiểu của người lao động là đủ 15 tuổi, trừ trường hợp đặc biệt quy định tại Mục 1 Chương XI."],
+
+      [21, "Luật Lao động", "Điền từ còn thiếu vào câu sau: ... là ngành luật trong hệ thống pháp luật Việt Nam, điều chỉnh các quan hệ lao động giữa người sử dụng lao động với người lao động và các quan hệ xã hội liên quan trực tiếp đến quan hệ lao động phát sinh trong quá trình sử dụng lao động.", [
+        "Luật Hôn nhân và gia đình",
+        "Luật Lao động",
+        "Luật Dân sự",
+        "Luật Hành chính"
+      ], [1], "Đây là định nghĩa về ngành Luật Lao động theo Điều 1 Bộ luật Lao động 2019."],
+
+      [22, "Luật Lao động", "Thời gian nghỉ ngơi hàng tháng tối thiểu cho người lao động là:", [
+        "2 ngày/tháng",
+        "8 ngày/tháng",
+        "6 ngày/tháng",
+        "4 ngày/tháng"
+      ], [3], "Khoản 2 Điều 111 Bộ luật Lao động 2019: Trường hợp chu kỳ lao động không thể nghỉ hằng tuần thì người sử dụng lao động phải bảo đảm cho người lao động được nghỉ tính bình quân 01 tháng ít nhất 04 ngày."],
+
+      [23, "Luật Lao động", "Hợp đồng lao động có thể ký kết dưới các hình thức:", [
+        "Bằng văn bản có chứng thực và bằng lời nói",
+        "Bằng phương tiện điện tử",
+        "Bằng văn bản có chứng thực",
+        "Bằng văn bản và bằng lời nói"
+      ], [3], "Điều 14 Bộ luật Lao động 2019 quy định hai hình thức giao kết là bằng văn bản (gồm cả thông điệp dữ liệu điện tử có giá trị như văn bản) và bằng lời nói (đối với hợp đồng dưới 01 tháng, trừ một số trường hợp)."],
+
+      [24, "Luật Lao động", "Người lao động được quyền đơn phương chấm dứt hợp đồng lao động trong trường hợp", [
+        "Người lao động không được bố trí theo đúng công việc, địa điểm làm việc hoặc không được bảo đảm điều kiện làm việc theo thỏa thuận.",
+        "Người sử dụng lao động bố trí người lao động làm việc ở địa điểm cách địa điểm ghi trong hợp đồng lao động 1km",
+        "Người lao động không có mặt tại nơi làm việc theo thỏa thuận",
+        "Người sử dụng lao động chậm trả lương 2 ngày so với quy định trong hợp đồng lao động"
+      ], [0], "Khoản 2 Điều 35 Bộ luật Lao động 2019 cho phép người lao động đơn phương chấm dứt HĐLĐ không cần báo trước nếu không được bố trí đúng công việc, địa điểm hoặc điều kiện làm việc theo thỏa thuận."],
+
+      [25, "Luật Lao động", "Mức lương làm thêm giờ vào ngày nghỉ lễ, tết là:", [
+        "Ít nhất bằng 200% lương ngày thường",
+        "Ít nhất bằng 300% lương ngày thường",
+        "Ít nhất bằng 150% lương ngày thường",
+        "Ít nhất bằng 100% lương ngày thường"
+      ], [1], "Điểm c khoản 1 Điều 98 Bộ luật Lao động 2019 quy định làm thêm giờ vào ngày nghỉ lễ, tết ít nhất bằng 300% chưa kể tiền lương ngày lễ, tết đối với người lao động hưởng lương ngày."],
+
+      [26, "Luật Lao động", "Thời giờ làm việc bình thường trong 1 ngày của người lao động là:", [
+        "Không quá 6 giờ",
+        "Không quá 12 giờ",
+        "Không quá 8 giờ",
+        "Không quá 10 giờ"
+      ], [2], "Khoản 1 Điều 105 Bộ luật Lao động 2019 quy định thời giờ làm việc bình thường không quá 08 giờ trong 01 ngày và không quá 48 giờ trong 01 tuần."],
+
+      [27, "Luật Lao động", "Thời gian người lao động được nghỉ hưởng nguyên lương khi kết hôn là:", [
+        "5 ngày",
+        "7 ngày",
+        "3 ngày",
+        "2 ngày"
+      ], [2], "Điểm a khoản 1 Điều 115 Bộ luật Lao động 2019 quy định người lao động kết hôn được nghỉ việc riêng hưởng nguyên lương 03 ngày."],
+
+      [28, "Hành chính & Phòng chống tham nhũng", "Đối tượng điều chỉnh của Luật Hành chính là", [
+        "Quan hệ xã hội phát sinh giữa nhà nước và pháp nhân phạm tội",
+        "Quan hệ xã hội phát sinh giữa nhà nước và người phạm tội",
+        "Các quan hệ xã hội hình thành trong lĩnh vực quản lý hành chính nhà nước",
+        "Quan hệ lao động và các quan hệ xã hội có liên quan"
+      ], [2], "Luật Hành chính điều chỉnh các quan hệ xã hội mang tính chất chấp hành và điều hành phát sinh trong hoạt động quản lý hành chính nhà nước."],
+
+      [29, "Hành chính & Phòng chống tham nhũng", "Chủ thể của hành vi tham nhũng là:", [
+        "Tiểu thương",
+        "Học sinh",
+        "Nông dân",
+        "Người có chức vụ, quyền hạn"
+      ], [3], "Khoản 1 Điều 3 Luật Phòng, chống tham nhũng 2018 xác định tham nhũng là hành vi của người có chức vụ, quyền hạn đã lợi dụng chức vụ, quyền hạn đó vì vụ lợi."],
+
+      [30, "Hành chính & Phòng chống tham nhũng", "Một trong những hành vi tham nhũng là:", [
+        "Cho thuê tài sản",
+        "Bán tài sản chung",
+        "Nhận hối lộ",
+        "Trộm cắp tài sản"
+      ], [2], "Theo Điều 2 Luật Phòng, chống tham nhũng 2018, nhận hối lộ là một trong các hành vi tham nhũng điển hình."],
+
+      [31, "Nhà nước & Pháp luật", "Một trong những nguyên tắc hoạt động của bộ máy nhà nước CH XHCN Việt Nam là:", [
+        "Nhân dân đóng góp ý kiến với cơ quan quản lý nhà nước",
+        "Tất cả quyền lực thuộc về nhân dân",
+        "Nhân dân không được tham gia quản lý nhà nước",
+        "Tất cả quyền lực nhà nước thuộc về giai cấp thống trị"
+      ], [1], "Khoản 2 Điều 2 Hiến pháp 2013 khẳng định: Nước CHXHCN Việt Nam do Nhân dân làm chủ; tất cả quyền lực nhà nước thuộc về Nhân dân."],
+
+      [32, "Nhà nước & Pháp luật", "Cơ quan quyền lực trong bộ máy nhà nước CHXHCN Việt Nam do:", [
+        "Quốc hội thông qua",
+        "Nhân dân bầu",
+        "Chính phủ ra quyết định",
+        "Chủ tịch nước quyết định"
+      ], [1], "Quốc hội và Hội đồng nhân dân các cấp là các cơ quan quyền lực nhà nước do Nhân dân trực tiếp bầu ra theo nguyên tắc phổ thông, bình đẳng, trực tiếp và bỏ phiếu kín."],
+
+      [33, "Nhà nước & Pháp luật", "Bảo vệ Tổ quốc Việt Nam xã hội chủ nghĩa là trách nhiệm của:", [
+        "Toàn thể nhân dân",
+        "Lực lượng quân đội nhân dân",
+        "Lực lượng vũ trang nhân dân",
+        "Bộ máy nhà nước"
+      ], [0], "Điều 64 Hiến pháp 2013 quy định bảo vệ Tổ quốc Việt Nam XHCN là sự nghiệp của toàn dân."],
+
+      [34, "Luật Hình sự", "Đối với mỗi tội phạm, người phạm tội chỉ bị áp dụng số hình phạt chính là:", [
+        "Hai",
+        "Ba",
+        "Bốn",
+        "Một"
+      ], [3], "Khoản 3 Điều 32 Bộ luật Hình sự 2015 quy định: Đối với mỗi tội phạm, người phạm tội chỉ bị áp dụng một hình phạt chính và có thể bị áp dụng một hoặc một số hình phạt bổ sung."],
+
+      [35, "Nhà nước & Pháp luật", "Văn bản quy phạm pháp luật có giá trị pháp lý cao nhất trong hệ thống pháp luật của Việt Nam là:", [
+        "Luật dân sự",
+        "Bộ luật hình sự",
+        "Luật Hiến pháp",
+        "Luật hành chính"
+      ], [2], "Điều 119 Hiến pháp 2013 khẳng định Hiến pháp là luật cơ bản, có hiệu lực pháp lý cao nhất; mọi văn bản pháp luật khác phải phù hợp với Hiến pháp."],
+
+      [36, "Nhà nước & Pháp luật", "Phạm vi điểu chỉnh theo chiều giảm dần trong các yếu tố cấu thành hệ thống pháp luật là:", [
+        "Quy phạm pháp luật, chế định pháp luật, ngành luật",
+        "Chế định pháp luật, ngành luật, quy phạm pháp luật.",
+        "Ngành luật, chế định pháp luật, quy phạm pháp luật",
+        "Ngành luật, quy phạm pháp luật, chế định pháp luật."
+      ], [2], "Cấu trúc hệ thống pháp luật từ lớn đến nhỏ: Ngành luật -> Chế định pháp luật -> Quy phạm pháp luật."],
+
+      [37, "Nhà nước & Pháp luật", "Các văn bản luật do Quốc hội ban hành gồm:", [
+        "Hiến pháp, Quyết định, Thông tư",
+        "Luật, Quyết định, chỉ thị",
+        "Hiến pháp, Luật, Nghị quyết của Quốc hội",
+        "Quyết định, thông tư, tờ trình"
+      ], [2], "Theo Luật Ban hành văn bản quy phạm pháp luật, Quốc hội ban hành Hiến pháp, Bộ luật/Luật và Nghị quyết của Quốc hội."],
+
+      [38, "Nhà nước & Pháp luật", "Nguyên tắc kết hợp hài hòa giữa chỉ đạo, lãnh đạo tập trung và mở rộng dân chủ trong tổ chức và hoạt động của bộ máy Nhà nước Cộng hòa xã hội chủ nghĩa Việt Nam là nguyên tắc:", [
+        "Nguyên tắc Đảng lãnh đạo các cơ quan nhà nước",
+        "Nguyên tắc tập trung dân chủ",
+        "Nguyên tắc pháp chế xã hội chủ nghĩa",
+        "Nguyên tắc tất cả quyền lực thuộc về nhân dân"
+      ], [1], "Khoản 1 Điều 8 Hiến pháp 2013 quy định Nhà nước tổ chức và hoạt động theo nguyên tắc tập trung dân chủ."],
+
+      [39, "Nhà nước & Pháp luật", "Nguyên tắc pháp quyền trong tổ chức và hoạt động của bộ máy Nhà nước Cộng hòa xã hội chủ nghĩa Việt Nam được hiểu là:", [
+        "Nhà nước chịu sự lãnh đạo của Đảng",
+        "Nhà nước được tổ chức và hoạt động theo Hiến pháp và pháp luật",
+        "Nhà nước chịu sự giám sát của nhân dân",
+        "Nhà nước chịu sự quản lý của nhân dân"
+      ], [1], "Khoản 1 Điều 8 Hiến pháp 2013 nêu rõ Nhà nước được tổ chức và hoạt động theo Hiến pháp và pháp luật, quản lý xã hội bằng Hiến pháp và pháp luật."],
+
+      [40, "Luật Lao động", "Số ngày cần báo trước cho người sử dụng lao động khi người lao động đơn phương chấm dứt hợp đồng lao động không xác định thời hạn là:", [
+        "30",
+        "15",
+        "45",
+        "50"
+      ], [2], "Điểm a khoản 1 Điều 35 Bộ luật Lao động 2019 quy định phải báo trước ít nhất 45 ngày nếu làm việc theo hợp đồng lao động không xác định thời hạn."],
+
+      [41, "Luật Dân sự & Người tiêu dùng", "Trách nhiệm bồi thường thiệt hại ngoài hợp đồng dân sự gồm:", [
+        "Thiệt hại về tài sản; về sức khỏe; về tính mạng bị xâm phạm",
+        "Thiệt hại về tài sản; về sức khỏe; về tính mạng bị xâm phạm; danh dự, nhân phẩm, uy tín bị xâm hại.",
+        "Thiệt hại về tài sản; về tính mạng; nhân phẩm, uy tín bị xâm hại",
+        "Thiệt hại về tài sản; về sức khỏe; danh dự, nhân phẩm, uy tín bị xâm hại."
+      ], [1], "Các Điều 589–592 Bộ luật Dân sự 2015 quy định bồi thường thiệt hại ngoài hợp đồng gồm thiệt hại do tài sản, sức khỏe, tính mạng và danh dự, nhân phẩm, uy tín bị xâm phạm."],
+
+      [42, "Luật Lao động", "Thứ tự giảm dần của các hình thức xử lý kỷ luật lao động là:", [
+        "Sa thải; cách chức; kéo dài thời hạn nâng lương; khiển trách",
+        "Khiển trách; kéo dài thời hạn nâng lương; cách chức; sa thải",
+        "Khiển trách; kéo dài thời hạn nâng lương; sa thải; cách chức",
+        "Sa thải; khiển trách; cách chức; kéo dài thời hạn nâng lương"
+      ], [0], "Điều 124 Bộ luật Lao động 2019 quy định 4 hình thức kỷ luật từ nhẹ đến nặng là: Khiển trách -> Kéo dài thời hạn nâng lương -> Cách chức -> Sa thải; theo chiều giảm dần là Sa thải; cách chức; kéo dài thời hạn nâng lương; khiển trách."],
+
+      [43, "Luật Lao động", "Số thời gian người lao động được nghỉ giữa giờ khi làm việc 6 giờ liên tục vào ban ngày là:", [
+        "40 phút",
+        "60 phút",
+        "45 phút",
+        "30 phút"
+      ], [3], "Khoản 1 Điều 109 Bộ luật Lao động 2019 quy định làm việc từ 06 giờ trở lên trong một ngày thì được nghỉ giữa giờ ít nhất 30 phút liên tục (ban đêm ít nhất 45 phút)."],
+
+      [44, "Hành chính & Phòng chống tham nhũng", "Nguyên tắc xử phạt vi phạm hành chính khi nhiều người cùng thực hiện một hành vi vi phạm là:", [
+        "Chỉ xử phạt người cầm đầu",
+        "Xử phạt nhiều người",
+        "Chỉ bị xử phạt một người.",
+        "Mỗi người vi phạm đều bị xử phạt về hành vi vi phạm hành chính đó"
+      ], [3], "Điểm d khoản 1 Điều 3 Luật Xử lý vi phạm hành chính quy định nhiều người cùng thực hiện một hành vi vi phạm hành chính thì mỗi người vi phạm đều bị xử phạt về hành vi đó."],
+
+      [45, "Luật Hiến pháp", "Theo Hiến pháp năm 2013, quyền ứng cử vào Quốc hội, Hội đồng nhân dân là quyền của:", [
+        "Quyền của mọi công dân.",
+        "Chỉ đối với công dân đủ 20 tuổi trở lên",
+        "Chỉ đối với công dân từ 18 tuổi trở lên",
+        "Chỉ đối với công dân đủ 21 tuổi trở lên"
+      ], [3], "Điều 27 Hiến pháp 2013 quy định công dân đủ 18 tuổi trở lên có quyền bầu cử và đủ 21 tuổi trở lên có quyền ứng cử vào Quốc hội, Hội đồng nhân dân."],
+
+      [46, "Luật Lao động", "Tổng thời gian nghỉ lễ tết của người lao động là:", [
+        "11 ngày/năm",
+        "14 ngày/ năm",
+        "12 ngày/năm",
+        "10 ngày/năm"
+      ], [0], "Điều 112 Bộ luật Lao động 2019 quy định 11 ngày nghỉ lễ, tết hưởng nguyên lương/năm (Tết DL 1, Tết ÂL 5, 30/4: 1, 1/5: 1, Quốc khánh 2, Giỗ Tổ Hùng Vương 1)."],
+
+      [47, "Luật Hình sự", "Khung hình phạt đối với tội phạm ít nghiêm trọng là:", [
+        "Phạt tiền, phạt cải tạo không giam giữ",
+        "Phạt tù lên đến 5 năm",
+        "Phạt tiền, phạt cải tạo không giam giữ hoặc phạt tù đến 03 năm",
+        "Phạt cải tạo không giam giữ hoặc phạt tù đến 03 năm"
+      ], [2], "Điểm a khoản 1 Điều 9 Bộ luật Hình sự 2015 (sửa đổi 2017): Tội phạm ít nghiêm trọng có mức cao nhất của khung hình phạt là phạt tiền, phạt cải tạo không giam giữ hoặc phạt tù đến 03 năm."],
+
+      [48, "Luật Dân sự & Người tiêu dùng", "Theo Luật bảo vệ quyền lợi người tiêu dùng, người tiêu dùng là:", [
+        "Là tổ chức mua hàng hóa nhằm phục vụ nhu cầu sản xuất",
+        "Là người mua, sử dụng hàng hóa, dịch vụ cho mục đích tiêu dùng, sinh hoạt của cá nhân, gia đình, tổ chức",
+        "Là người mua hàng hóa phục vụ mục đích kinh doanh",
+        "Là người mua, sử dụng hàng hóa cho mục đích tiêu dùng, sinh hoạt của cá nhân."
+      ], [1], "Luật Bảo vệ quyền lợi người tiêu dùng xác định người tiêu dùng là người mua, sử dụng hàng hóa, dịch vụ cho mục đích tiêu dùng, sinh hoạt của cá nhân, gia đình, tổ chức (không vì mục đích thương mại)."],
+
+      [49, "Nhà nước & Pháp luật", "Trong bộ máy nhà nước, Toà án giữ chức năng:", [
+        "Xét xử",
+        "Kiểm tra giám sát",
+        "Lập pháp",
+        "Thi hành phápluật"
+      ], [0], "Điều 102 Hiến pháp 2013 quy định Tòa án nhân dân là cơ quan xét xử của nước CHXHCN Việt Nam."],
+
+      [50, "Luật Lao động", "Lương tối thiểu là do:", [
+        "Quốc hội quy định",
+        "Thỏa thuận trong quan hệ lao động",
+        "Chính phủ quy định",
+        "Người sử dụng lao động quy định"
+      ], [2], "Khoản 3 Điều 91 Bộ luật Lao động 2019 quy định Chính phủ quyết định và công bố mức lương tối thiểu trên cơ sở khuyến nghị của Hội đồng tiền lương quốc gia."],
+
+      [51, "Luật Hiến pháp", "Vị trí của Hiến pháp trong hệ thống pháp luật Việt Nam:", [
+        "Là một ngành luật trong hệ thống pháp luật Việt Nam",
+        "Là luật cơ bản của nước Cộng hoà xã hội chủ nghĩa Việt Nam",
+        "Là một ngành luật của nước Cộng hoà xã hội chủ nghĩa Việt Nam",
+        "Là pháp luật của nước Cộng hoà xã hội chủ nghĩa Việt Nam"
+      ], [1], "Khoản 1 Điều 119 Hiến pháp 2013: Hiến pháp là luật cơ bản của nước Cộng hòa xã hội chủ nghĩa Việt Nam, có hiệu lực pháp lý cao nhất."],
+
+      [52, "Luật Dân sự & Người tiêu dùng", "Điều 158, Bộ luật Dân sự 2015 quy định quyền sở hữu bao gồm:", [
+        "Quyền chiếm hữu, quyền sử dụng tài sản",
+        "Quyền bề mặt, quyền hưởng dụng, quyền định đoạt tài sản",
+        "Quyền chiếm hữu, quyền sử dụng, quyền định đoạt tài sản",
+        "Quyền sử dụng, quyền định đoạt tài sản"
+      ], [2], "Điều 158 Bộ luật Dân sự 2015 quy định quyền sở hữu bao gồm 3 quyền năng: quyền chiếm hữu, quyền sử dụng và quyền định đoạt tài sản của chủ sở hữu."],
+
+      [53, "Luật Hình sự", "Một trong những hình phạt chính áp dụng đối với người phạm tội theo quy định của luật hình sự là:", [
+        "Cải tạo không giam giữ",
+        "Tước chứng chỉ hành nghề",
+        "Tước một số quyền công dân",
+        "Cấm đảm nhiệm những chức vụ, làm những nghề"
+      ], [0], "Khoản 1 Điều 32 Bộ luật Hình sự 2015 quy định 7 hình phạt chính: Cảnh cáo, Phạt tiền, Cải tạo không giam giữ, Trục xuất, Tù có thời hạn, Tù chung thân, Tử hình."],
+
+      [54, "Luật Lao động", "Thời hạn tối đa của hợp đồng lao động xác định thời hạn là:", [
+        "48 tháng",
+        "24 tháng",
+        "36 tháng",
+        "12 tháng"
+      ], [2], "Điểm b khoản 1 Điều 20 Bộ luật Lao động 2019 quy định hợp đồng lao động xác định thời hạn có thời gian không quá 36 tháng kể từ thời điểm có hiệu lực."],
+
+      [55, "Luật Hình sự", "Khung hình phạt đối với loại tội phạm đặc biệt nghiêm trọng là:", [
+        "Từ trên 15 năm tù đến 20 năm tù, tù chung thân hoặc tử hình.",
+        "Từ trên 15 năm tù đến 20 năm tù",
+        "Tù từ 15 năm đến 30 năm tù",
+        "Tù chung thân hoặc tử hình"
+      ], [0], "Điểm d khoản 1 Điều 9 Bộ luật Hình sự 2015: Tội phạm đặc biệt nghiêm trọng có mức cao nhất của khung hình phạt từ trên 15 năm đến 20 năm tù, tù chung thân hoặc tử hình."],
+
+      [56, "Hành chính & Phòng chống tham nhũng", "Hình thức xử phạt chính đối với vi phạm hành chính bao gồm:", [
+        "Tịch thu tang vật vi phạm hành chính; trục xuất",
+        "Phạt tiền; tước quyền sử dụng giấy phép, chứng chỉ hành nghề",
+        "Cấm đảm nhiệm chức vụ",
+        "Cảnh cáo; phạt tiền"
+      ], [3], "Khoản 2 Điều 21 Luật Xử lý vi phạm hành chính quy định Cảnh cáo và Phạt tiền chỉ được quy định và áp dụng là hình thức xử phạt chính."],
+
+      [57, "Hành chính & Phòng chống tham nhũng", "Tước quyền sử dụng giấy phép, chứng chỉ hành nghề có thời hạn hoặc đình chỉ hoạt động có thời hạn; Tịch thu tang vật vi phạm hành chính, phương tiện được sử dụng để vi phạm hành chính là hình thức xử phạt:", [
+        "Hình phạt chính và phạt bổ sung",
+        "Hình thức xử phạt bổ sung",
+        "Hình phạt cảnh cáo",
+        "Hình thức xử phạt chính"
+      ], [1], "Trong hệ thống câu hỏi đối chiếu với Câu 56 (Cảnh cáo, phạt tiền là hình thức xử phạt chính), các biện pháp tước giấy phép, đình chỉ có thời hạn, tịch thu tang vật/phương tiện là hình thức xử phạt bổ sung theo Điều 21 Luật XLVPHC."],
+
+      [58, "Luật Hình sự", "Điền từ còn thiếu vào câu sau: \"Tội phạm là hành vi nguy hiểm cho xã hội được quy định trong bộ luật hình sự do người có năng lực trách nhiệm…..thực hiện\"", [
+        "Hành chính",
+        "Hành vi",
+        "Hình sự",
+        "Dân sự"
+      ], [2], "Khoản 1 Điều 8 Bộ luật Hình sự 2015 định nghĩa tội phạm là hành vi nguy hiểm cho xã hội do người có năng lực trách nhiệm hình sự hoặc pháp nhân thương mại thực hiện."],
+
+      [59, "Hành chính & Phòng chống tham nhũng", "Một trong những hành vi tham nhũng trong khu vực ngoài nhà nước là:", [
+        "Làm dụng chức vụ, quyền hạn chiếm đoạt tài sản",
+        "Đưa hối lộ để giải quyết công việc của doanh nghiệp mình vì vụ lợi",
+        "Trộm cắp tài sản",
+        "Bán tài sản chung"
+      ], [1], "Khoản 2 Điều 2 Luật Phòng, chống tham nhũng 2018 quy định các hành vi tham nhũng khu vực ngoài nhà nước gồm: tham ô tài sản; nhận hối lộ; đưa hối lộ, môi giới hối lộ để giải quyết công việc của doanh nghiệp, tổ chức mình vì vụ lợi."],
+
+      [60, "Luật Hình sự", "Một trong các hình phạt bổ sung của người phạm tội là:", [
+        "Phạt tù",
+        "Cải tạo không giam giữ",
+        "Tử hình",
+        "Cấm cư trú"
+      ], [3], "Khoản 2 Điều 32 Bộ luật Hình sự 2015 quy định Cấm cư trú là hình phạt bổ sung (cùng với quản chế, tước một số quyền công dân, tịch thu tài sản...)."],
+
+      [61, "Luật Hình sự", "Người thực hiện hành vi phạm tội được gọi là:", [
+        "Nhân chứng",
+        "Người vi phạm hành chính",
+        "Chủ thể của tội phạm",
+        "Bị hại"
+      ], [2], "Người có năng lực trách nhiệm hình sự, đạt độ tuổi luật định và thực hiện hành vi phạm tội gọi là chủ thể của tội phạm."],
+
+      [62, "Luật Hình sự", "Hình phạt là:", [
+        "Biện pháp cưỡng chế hình sự",
+        "Biện pháp cưỡng chế dân sự",
+        "Biện pháp cưỡng chế hành chính",
+        "Biện pháp cưỡng chế vi phạm"
+      ], [0], "Điều 30 Bộ luật Hình sự 2015 quy định hình phạt là biện pháp cưỡng chế nghiêm khắc nhất của Nhà nước (biện pháp cưỡng chế hình sự) do Tòa án quyết định."],
+
+      [63, "Luật Lao động", "Khi làm việc vào ban đêm, người lao động được hưởng thêm:", [
+        "20% tiền lương",
+        "30% tiền lương",
+        "50% tiền lương",
+        "40% tiền lương"
+      ], [1], "Khoản 2 Điều 98 Bộ luật Lao động 2019 quy định người lao động làm việc vào ban đêm (từ 22h đến 6h) được trả thêm ít nhất bằng 30% tiền lương tính theo đơn giá tiền lương hoặc tiền lương thực trả."],
+
+      [64, "Luật Dân sự & Người tiêu dùng", "Chủ thể chịu trách nhiệm bồi thường thiệt hại trong trường hợp sức khỏe bị xâm phạm là:", [
+        "Cơ quan y tế",
+        "Người bị thiệt hại",
+        "Người gây thiệt hại",
+        "Nhà nước"
+      ], [2], "Điều 584 Bộ luật Dân sự 2015 quy định người nào có hành vi xâm phạm tính mạng, sức khỏe, danh dự, tài sản của người khác mà gây thiệt hại thì phải bồi thường."],
+
+      [65, "Luật Dân sự & Người tiêu dùng", "Một trong các nguyên tắc cơ bản của pháp luật dân sự:", [
+        "Ưu tiên người cao tuổi",
+        "Ưu tiên người khuyết tật",
+        "Không cần chịu trách nhiệm khi gây thiệt hại",
+        "Cá nhân, pháp nhân tự nguyện cam kết, thỏa thuận"
+      ], [3], "Khoản 2 Điều 3 Bộ luật Dân sự 2015 quy định cá nhân, pháp nhân xác lập, thực hiện, chấm dứt quyền, nghĩa vụ dân sự của mình trên cơ sở tự do, tự nguyện cam kết, thỏa thuận."],
+
+      [66, "Luật Lao động", "Thời hạn ký hợp đồng lao động mới khi hợp đồng lao động xác định thời hạn hết hạn mà người lao động vẫn tiếp tục làm việc là:", [
+        "45 ngày",
+        "60 ngày",
+        "30 ngày",
+        "90 ngày"
+      ], [2], "Khoản 2 Điều 20 Bộ luật Lao động 2019 quy định trong thời hạn 30 ngày kể từ ngày HĐLĐ hết hạn, hai bên phải ký kết HĐLĐ mới; nếu không ký thì hợp đồng trở thành không xác định thời hạn."],
+
+      [67, "Luật Hình sự", "Mức cao nhất trong khung hình phạt của tội phạm nghiêm trọng là:", [
+        "20 năm",
+        "7 năm",
+        "10 năm",
+        "15 năm"
+      ], [1], "Điểm b khoản 1 Điều 9 Bộ luật Hình sự 2015 quy định tội phạm nghiêm trọng có mức cao nhất của khung hình phạt từ trên 03 năm tù đến 07 năm tù."],
+
+      [68, "Hành chính & Phòng chống tham nhũng", "Dấu hiệu không phải là của vi phạm hành chính là:", [
+        "Trái quy định pháp luật hành chính",
+        "Hành vi có lỗi",
+        "Do cá nhân, tổ chức thực hiện",
+        "Được pháp luật hình sự điều chỉnh"
+      ], [3], "Vi phạm hành chính là hành vi có lỗi do cá nhân, tổ chức thực hiện, vi phạm quy định quản lý nhà nước mà KHÔNG phải là tội phạm (không do pháp luật hình sự điều chỉnh)."],
+
+      [69, "Luật Dân sự & Người tiêu dùng", "Độ tuổi nào được xem là người thành niên theo quy định của Bộ luật Dân sự 2015:", [
+        "Từ đủ 20 tuổi trở lên",
+        "Từ đủ 18 tuổi trở lên",
+        "Từ đủ 21 tuổi trở lên",
+        "Từ đủ 16 tuổi trở lên"
+      ], [1], "Khoản 1 Điều 20 Bộ luật Dân sự 2015 quy định người thành niên là người từ đủ mười tám tuổi trở lên."],
+
+      [70, "Luật Hiến pháp", "Thẩm quyền làm Hiến pháp và sửa đổi Hiến pháp thuộc về cơ quan:", [
+        "Chính phủ",
+        "Chủ tịch nước",
+        "Quốc hội",
+        "Bộ trưởng"
+      ], [2], "Khoản 1 Điều 70 Hiến pháp 2013 quy định Quốc hội có quyền làm Hiến pháp và sửa đổi Hiến pháp."],
+
+      [71, "Luật Hình sự", "Mục đích của hình phạt là:", [
+        "Bồi thường thiệt hại",
+        "Tha thứ",
+        "Khoan hồng",
+        "Trừng trị và giáo dục"
+      ], [3], "Điều 31 Bộ luật Hình sự 2015 quy định hình phạt không chỉ nhằm trừng trị người, pháp nhân thương mại phạm tội mà còn giáo dục họ ý thức tuân theo pháp luật và phòng ngừa tội phạm."],
+
+      [72, "Luật Hình sự", "Hình phạt bổ sung không áp dụng đối với pháp nhân thương mại phạm tội là:", [
+        "Cấm kinh doanh, cấm hoạt động trong một số lĩnh vực nhất định;",
+        "Phạt tiền, khi không áp dụng là hình phạt chính.",
+        "Quản chế",
+        "Cấm huy động vốn;"
+      ], [2], "Điều 33 Bộ luật Hình sự 2015 quy định hình phạt bổ sung đối với pháp nhân thương mại gồm cấm kinh doanh, cấm huy động vốn và phạt tiền (khi không là hình phạt chính). Quản chế chỉ áp dụng với cá nhân."],
+
+      [73, "Luật Hiến pháp", "Hiến pháp đầu tiên của Nước Cộng hòa xã hội chủ nghĩa Việt Nam là:", [
+        "Hiến pháp 2013",
+        "Hiến pháp 1992",
+        "Hiến pháp 1946",
+        "Hiến pháp 1959"
+      ], [2], "Hiến pháp năm 1946 là bản Hiến pháp đầu tiên của nhà nước Việt Nam độc lập (sau Cách mạng Tháng Tám 1945)."],
+
+      [74, "Hành chính & Phòng chống tham nhũng", "Nội dung không phải là trách nhiệm của công dân trong công tác phòng chống tham nhũng là:", [
+        "Xét xử các vụ án",
+        "Góp ý với cơ quan nhà nước có thẩm quyền",
+        "Khiếu nại, tố cáo",
+        "Lên án đấu tranh"
+      ], [0], "Xét xử các vụ án là thẩm quyền riêng của Tòa án nhân dân, không phải trách nhiệm của công dân."],
+
+      [75, "Luật Dân sự & Người tiêu dùng", "Giao dịch dân sự không cần có sự đồng ý của người đại diện theo pháp luật đối với người chưa thành niên từ đủ 15 tuổi đến chưa đủ 18 tuổi là:", [
+        "Giao dịch thuê nhà",
+        "Giao dịch mua bán điện thoại di động",
+        "Giao dịch dân sự liên quan đến bất động sản",
+        "Giao dịch vay mượn tiền"
+      ], [1], "Khoản 4 Điều 21 Bộ luật Dân sự 2015: Người từ đủ 15 đến chưa đủ 18 tuổi tự mình xác lập, thực hiện giao dịch dân sự (như mua bán động sản không phải đăng ký như điện thoại), trừ giao dịch liên quan đến bất động sản, động sản phải đăng ký và giao dịch luật quy định phải có sự đồng ý của người đại diện."],
+
+      [76, "Luật Dân sự & Người tiêu dùng", "Chủ thể chịu trách nhiệm bồi thường thiệt hại trong trường hợp sức khỏe bị xâm phạm là:", [
+        "Nhà nước",
+        "Người bị thiệt hại",
+        "Người gây thiệt hại",
+        "Cơ quan y tế"
+      ], [2], "Điều 584 Bộ luật Dân sự 2015 quy định người gây thiệt hại phải chịu trách nhiệm bồi thường khi xâm phạm sức khỏe của người khác."],
+
+      [77, "Luật Lao động", "Khi ký hợp đồng lao động xác định thời hạn thì số lần được ký tối đa là:", [
+        "4",
+        "1",
+        "2",
+        "3"
+      ], [2], "Điểm c khoản 2 Điều 20 Bộ luật Lao động 2019: Nếu hai bên ký kết hợp đồng lao động mới là hợp đồng xác định thời hạn thì cũng chỉ được ký thêm 01 lần (tổng cộng tối đa 2 lần ký xác định thời hạn)."],
+
+      [78, "Hành chính & Phòng chống tham nhũng", "Mối quan hệ giữa cơ quan hành chính cấp trên với cấp dưới được gọi là:", [
+        "Quan hệ phối hợp",
+        "Quan hệ ngang cấp",
+        "Quan hệ theo hệ thống dọc",
+        "Quan hệ đối trọng"
+      ], [2], "Quan hệ giữa cơ quan hành chính cấp trên và cấp dưới là quan hệ phục tùng, chỉ đạo điều hành theo hệ thống dọc."],
+
+      [79, "Luật Lao động", "Thời hiệu yêu cầu hòa giải viên lao động thực hiện hòa giải tranh chấp lao động cá nhân kể từ ngày phát hiện ra hành vi mà bên tranh chấp cho rằng quyền và lợi ích hợp pháp của mình bị vi phạm là:", [
+        "09 tháng",
+        "12 tháng",
+        "06 tháng",
+        "03 tháng"
+      ], [2], "Khoản 1 Điều 190 Bộ luật Lao động 2019 quy định thời hiệu yêu cầu hòa giải viên lao động thực hiện hòa giải tranh chấp lao động cá nhân là 06 tháng."],
+
+      [80, "Luật Dân sự & Người tiêu dùng", "Việc bồi thường thiệt hại trong hợp đồng dân sự được thực hiện khi:", [
+        "Một bên không tiếp tục thực hiện hợp đồng do bất khả kháng",
+        "Có hành vi vi phạm hợp đồng",
+        "Theo đòi hỏi của một bên",
+        "Có mâu thuẫn cá nhân giữa các bên"
+      ], [1], "Điều 360 Bộ luật Dân sự 2015 quy định khi có thiệt hại do vi phạm nghĩa vụ hợp đồng gây ra thì bên có nghĩa vụ phải bồi thường toàn bộ thiệt hại (trừ trường hợp bất khả kháng hoặc có thỏa thuận khác)."],
+
+      [81, "Luật Lao động", "Cơ quan, tổ chức có thẩm quyền giải quyết tranh chấp lao động cá nhân là:", [
+        "Tòa án nhân dân.",
+        "Người sử dụng lao động",
+        "Hòa giải viên",
+        "Tổ chức công đoàn cơ sở"
+      ], [0], "Điều 187 Bộ luật Lao động 2019 quy định thẩm quyền gồm Hòa giải viên lao động (cá nhân), Hội đồng trọng tài lao động và Tòa án nhân dân. Trong các phương án là cơ quan, tổ chức có thẩm quyền thì Tòa án nhân dân là đáp án đúng."],
+
+      [82, "Luật Dân sự & Người tiêu dùng", "Quy định không phải là quyền của người tiêu dùng là:", [
+        "Khiếu nại, tố cáo, khởi kiện hoặc đề nghị tổ chức xã hội khởi kiện để bảo vệ quyền lợi của mình",
+        "Được cung cấp thông tin chính xác, đầy đủ về tổ chức, cá nhân kinh doanh hàng hóa, dịch vụ",
+        "Trả lại sản phẩm cho tổ chức, cá nhân kinh doanh hàng hóa khi không có nhu cầu sử dụng",
+        "Lựa chọn hàng hóa, dịch vụ, tổ chức, cá nhân kinh doanh hàng hóa, dịch vụ theo nhu cầu, điều kiện thực tế của mình"
+      ], [2], "Pháp luật không quy định quyền đơn phương trả lại sản phẩm chỉ vì không còn nhu cầu sử dụng (nếu sản phẩm không có lỗi và không có thỏa thuận đổi trả trước đó)."],
+
+      [83, "Luật Hình sự", "Hình phạt cao nhất áp dụng đối với người phạm tội là:", [
+        "Tù 30 năm",
+        "Tù 20 năm",
+        "Chung thân",
+        "Tử hình"
+      ], [3], "Điều 40 Bộ luật Hình sự 2015 quy định tử hình là hình phạt đặc biệt, nghiêm khắc nhất chỉ áp dụng đối với người phạm tội đặc biệt nghiêm trọng."],
+
+      [84, "Luật Hình sự", "Theo Luật Hình sự Việt Nam, người từ đủ 14 tuổi đến dưới 16 tuổi chỉ phải chịu trách nhiệm hình sự đối với loại tội phạm:", [
+        "Tội phạm ít nghiêm trọng",
+        "Tội phạm nghiêm trọng do vô ý",
+        "Mọi tội phạm hành chính",
+        "Tội phạm rất nghiêm trọng và đặc biệt nghiêm trọng"
+      ], [3], "Khoản 2 Điều 12 Bộ luật Hình sự 2015 (sửa đổi 2017) quy định người từ đủ 14 tuổi đến dưới 16 tuổi phải chịu trách nhiệm hình sự về tội phạm rất nghiêm trọng, tội phạm đặc biệt nghiêm trọng quy định tại một số điều luật cụ thể."],
+
+      [85, "Hành chính & Phòng chống tham nhũng", "Mức phạt tiền khi vi phạm hành chính của tổ chức gấp mức phạt của cá nhân là:", [
+        "3 lần",
+        "5 lần",
+        "2 lần",
+        "4 lần"
+      ], [2], "Điểm e khoản 1 Điều 3 Luật Xử lý vi phạm hành chính quy định đối với cùng một hành vi vi phạm hành chính thì mức phạt tiền đối với tổ chức bằng 02 lần mức phạt tiền đối với cá nhân."],
+
+      [86, "Luật Hình sự", "Pháp nhân thương mại có thể bị áp dụng hình phạt:", [
+        "Cảnh cáo",
+        "Đình chỉ hoạt động vĩnh viễn",
+        "Tù giam",
+        "Tước quyền công dân"
+      ], [1], "Khoản 1 Điều 33 Bộ luật Hình sự 2015 quy định các hình phạt chính đối với pháp nhân thương mại gồm: Phạt tiền; Đình chỉ hoạt động có thời hạn; Đình chỉ hoạt động vĩnh viễn."],
+
+      [87, "Luật Dân sự & Người tiêu dùng", "Quyền không thuộc quyền sở hữu theo quy định của Bộ luật Dân sự 2015 là:", [
+        "Quyền hưởng sử dụng",
+        "Quyền định đoạt",
+        "Quyền cưỡng chế",
+        "Quyền chiếm hữu"
+      ], [2], "Điều 158 Bộ luật Dân sự 2015 quy định quyền sở hữu chỉ gồm 3 quyền: chiếm hữu, sử dụng và định đoạt; không có quyền cưỡng chế."]
+    ];
+
+    /* Deep Freeze helper to guarantee immutable original QUESTION_BANK */
+    function deepFreeze(obj) {
+      Object.freeze(obj);
+      Object.getOwnPropertyNames(obj).forEach((prop) => {
+        if (obj[prop] !== null && (typeof obj[prop] === "object" || typeof obj[prop] === "function") && !Object.isFrozen(obj[prop])) {
+          deepFreeze(obj[prop]);
+        }
+      });
+      return obj;
+    }
+
+    /* Hydrate immutable bank with stable option IDs (decoupled from A/B/C/D) */
+    const QUESTION_BANK = deepFreeze(RAW_QUESTION_DATA.map((row) => {
+      const [id, topic, question, rawOpts, correctIdxArr, explanation, shuffleOptions = true, type = "single", image = null] = row;
+      const options = rawOpts.map((text, idx) => ({
+        id: `q${id}_opt${idx}`,
+        text
+      }));
+      const correctOptionIds = correctIdxArr.map((idx) => `q${id}_opt${idx}`);
+      return {
+        id,
+        code: `Q${String(id).padStart(2, "0")}`,
+        topic,
+        difficulty: null, // Dữ liệu gốc chưa gắn nhãn độ khó
+        type, // hỗ trợ 'single', 'multi', 'true_false'
+        shuffleOptions,
+        image,
+        question,
+        options,
+        correctOptionIds,
+        explanation
+      };
+    }));
+
+    const QUESTION_BANK_MAP = new Map(QUESTION_BANK.map((q) => [q.id, q]));
+    const TOPICS = Array.from(new Set(QUESTION_BANK.map((q) => q.topic)));
+    const LETTERS = ["A", "B", "C", "D", "E", "F"];
+
+    /* ==========================================================================
+       2. RANDOMIZED EXAM ENGINE (FISHER-YATES CHUẨN & BẢO TOÀN ĐÁP ÁN)
+       ========================================================================== */
+    function fisherYatesShuffle(sourceArray) {
+      // Tạo bản sao mới trước khi xáo trộn, không chỉnh sửa mảng gốc
+      const arr = sourceArray.slice();
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = temp;
+      }
+      return arr;
+    }
+
+    function generateExamCode() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let suffix = "";
+      for (let i = 0; i < 5; i++) {
+        suffix += chars[Math.floor(Math.random() * chars.length)];
+      }
+      return `PL-${suffix}`;
+    }
+
+    /**
+     * Lọc ngân hàng câu hỏi theo điều kiện, không bao giờ tự tạo câu hỏi giả
+     */
+    function filterQuestionBank({ topic = "ALL", difficulty = "ALL", sourceIds = null }) {
+      let pool = QUESTION_BANK.slice();
+      if (Array.isArray(sourceIds)) {
+        const idSet = new Set(sourceIds);
+        pool = pool.filter((q) => idSet.has(q.id));
+      }
+      if (topic && topic !== "ALL") {
+        pool = pool.filter((q) => q.topic === topic);
+      }
+      if (difficulty && difficulty !== "ALL") {
+        pool = pool.filter((q) => q.difficulty === difficulty);
+      }
+      return pool;
+    }
+
+    /**
+     * Tạo cấu trúc đề thi ngẫu nhiên (KHÔNG đính kèm đáp án đúng vào phiên đang làm bài)
+     */
+    function buildExamSession({
+      pool,
+      count,
+      shuffleQuestions = true,
+      shuffleOptions = true,
+      randomSelection = true,
+      timed = true,
+      durationSec = 1800,
+      modeLabel = "Thi thử 30 phút",
+      displayMode = "single",
+      fixedExamCode = null,
+      exactSnapshot = null,
+      metaConfig = null
+    }) {
+      // Trường hợp làm lại đúng đề cũ (giữ nguyên mã đề, thứ tự câu hỏi và thứ tự phương án)
+      if (exactSnapshot && Array.isArray(exactSnapshot.items)) {
+        const now = Date.now();
+        return {
+          examCode: fixedExamCode || exactSnapshot.examCode,
+          modeLabel: `${modeLabel} (Làm lại)`,
+          timed,
+          durationSec,
+          startTime: now,
+          endTime: timed ? now + durationSec * 1000 : null,
+          submitted: false,
+          submittedAt: null,
+          displayMode,
+          currentIndex: 0,
+          reviewFilter: "all",
+          config: metaConfig || exactSnapshot.config || {},
+          items: exactSnapshot.items.map((it, idx) => ({
+            displayNumber: idx + 1,
+            originalId: it.originalId,
+            optionOrder: it.optionOrder.slice()
+          })),
+          answers: {}, // originalId -> [optionId, ...]
+          flags: {}    // originalId -> true
+        };
+      }
+
+      // Tạo bản sao và loại bỏ mọi khả năng trùng lặp theo ID gốc
+      const uniqueMap = new Map();
+      pool.forEach((q) => { if (!uniqueMap.has(q.id)) uniqueMap.set(q.id, q); });
+      const uniquePool = Array.from(uniqueMap.values());
+
+      if (uniquePool.length < count) {
+        return {
+          error: `Chỉ tìm thấy ${uniquePool.length} câu hỏi phù hợp với điều kiện lọc (yêu cầu ${count} câu). Hệ thống không tự sinh câu hỏi giả — vui lòng giảm số lượng câu hỏi hoặc chọn lại bộ lọc.`
+        };
+      }
+
+      let selected;
+      if (randomSelection) {
+        selected = fisherYatesShuffle(uniquePool).slice(0, count);
+        if (!shuffleQuestions) {
+          // Nếu người dùng chọn ngẫu nhiên tập câu nhưng tắt đảo thứ tự thì giữ thứ tự ID tăng dần
+          selected.sort((a, b) => a.id - b.id);
+        }
+      } else {
+        selected = uniquePool.slice(0, count);
+        if (shuffleQuestions) {
+          selected = fisherYatesShuffle(selected);
+        }
+      }
+
+      const items = selected.map((q, idx) => {
+        const optionIds = q.options.map((o) => o.id);
+        const shouldShuffleOpt = shuffleOptions && q.shuffleOptions !== false && q.type !== "true_false";
+        const orderedOptionIds = shouldShuffleOpt ? fisherYatesShuffle(optionIds) : optionIds;
+        return {
+          displayNumber: idx + 1,
+          originalId: q.id,
+          optionOrder: orderedOptionIds
+        };
+      });
+
+      const now = Date.now();
+      return {
+        examCode: fixedExamCode || generateExamCode(),
+        modeLabel,
+        timed,
+        durationSec,
+        startTime: now,
+        endTime: timed ? now + durationSec * 1000 : null,
+        submitted: false,
+        submittedAt: null,
+        displayMode,
+        currentIndex: 0,
+        reviewFilter: "all",
+        config: metaConfig || { count, shuffleQuestions, shuffleOptions, randomSelection, timed },
+        items,
+        answers: {},
+        flags: {}
+      };
+    }
+
+    /**
+     * Chấm điểm tuyệt đối chính xác theo ID gốc và ID phương án trong QUESTION_BANK
+     */
+    function gradeExamSession(session) {
+      let correct = 0;
+      let wrong = 0;
+      let unanswered = 0;
+      const details = [];
+
+      session.items.forEach((item) => {
+        const origQ = QUESTION_BANK_MAP.get(item.originalId);
+        const userAns = Array.isArray(session.answers[item.originalId]) ? session.answers[item.originalId] : [];
+        const expected = origQ.correctOptionIds.slice().sort();
+        const actual = Array.from(new Set(userAns)).sort();
+
+        let status = "unanswered";
+        if (actual.length === 0) {
+          unanswered++;
+          status = "unanswered";
+        } else if (actual.length === expected.length && actual.every((val, i) => val === expected[i])) {
+          correct++;
+          status = "correct";
+        } else {
+          wrong++;
+          status = "wrong";
+        }
+
+        details.push({
+          displayNumber: item.displayNumber,
+          originalId: item.originalId,
+          status,
+          selectedOptionIds: actual,
+          correctOptionIds: expected
+        });
+      });
+
+      const total = session.items.length;
+      const score10 = total > 0 ? Number(((correct / total) * 10).toFixed(2)) : 0;
+
+      return { total, correct, wrong, unanswered, score10, details };
+    }
+
+    /* ==========================================================================
+       3. LƯU TRỮ CỤC BỘ (LOCALSTORAGE PERSISTENCE)
+       ========================================================================== */
+    const STORAGE_KEYS = {
+      ACTIVE: "pl_exam_active_session_v2",
+      PROGRESS: "pl_exam_progress_v2",
+      THEME: "pl_exam_theme_v2"
+    };
+
+    let activeSession = null;
+    let timerInterval = null;
+    let bankShowAnswers = false;
+    let progressData = loadProgress();
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.PROGRESS);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            attemptedIds: Array.isArray(parsed.attemptedIds) ? parsed.attemptedIds : [],
+            wrongIds: Array.isArray(parsed.wrongIds) ? parsed.wrongIds : [],
+            history: Array.isArray(parsed.history) ? parsed.history : []
+          };
+        }
+      } catch (e) {}
+      return { attemptedIds: [], wrongIds: [], history: [] };
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.PROGRESS, JSON.stringify(progressData));
+      } catch (e) {}
+    }
+
+    function saveActiveSession() {
+      try {
+        if (activeSession) {
+          localStorage.setItem(STORAGE_KEYS.ACTIVE, JSON.stringify(activeSession));
+        } else {
+          localStorage.removeItem(STORAGE_KEYS.ACTIVE);
+        }
+      } catch (e) {}
+    }
+
+    function loadActiveSession() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.ACTIVE);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.items) && parsed.items.length > 0) {
+          return parsed;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    /* ==========================================================================
+       4. ĐIỀU HƯỚNG & KHỞI TẠO GIAO DIỆN
+       ========================================================================== */
+    function initApp() {
+      // Theme
+      const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME) || "light";
+      document.documentElement.setAttribute("data-theme", savedTheme);
+      document.getElementById("themeBtn").textContent = savedTheme === "dark" ? "☀️" : "🌙";
+
+      // Populate Topic Selects
+      const topicSelects = [document.getElementById("cfgTopic"), document.getElementById("bankTopicFilter")];
+      topicSelects.forEach((sel) => {
+        sel.innerHTML = `<option value="ALL">Tất cả chuyên đề (${QUESTION_BANK.length} câu)</option>`;
+        TOPICS.forEach((t) => {
+          const count = QUESTION_BANK.filter((q) => q.topic === t).length;
+          const opt = document.createElement("option");
+          opt.value = t;
+          opt.textContent = `${t} (${count} câu)`;
+          sel.appendChild(opt);
+        });
+      });
+
+      // Restore active exam session if exists (chống mất đề & reset đồng hồ khi F5)
+      activeSession = loadActiveSession();
+      if (activeSession && !activeSession.submitted) {
+        if (activeSession.timed && activeSession.endTime && Date.now() >= activeSession.endTime) {
+          finalizeExam(true);
+        } else {
+          startTimerLoop();
+        }
+      }
+
+      document.getElementById("previewCodeBadge").textContent = `Mã đề dự kiến: ${generateExamCode()}`;
+      syncConfigPreview();
+      updateDashboardStats();
+      renderBankView();
+      renderHistoryView();
+      renderExamView();
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute("data-theme");
+      const next = current === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem(STORAGE_KEYS.THEME, next);
+      document.getElementById("themeBtn").textContent = next === "dark" ? "☀️" : "🌙";
+    }
+
+    function switchView(viewName) {
+      document.querySelectorAll(".view").forEach((el) => el.classList.remove("active"));
+      document.getElementById(`view-${viewName}`).classList.add("active");
+      document.querySelectorAll(".nav-btn[data-view]").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-view") === viewName);
+      });
+      if (viewName === "home") updateDashboardStats();
+      if (viewName === "exam") renderExamView();
+      if (viewName === "bank") renderBankView();
+      if (viewName === "history") renderHistoryView();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showConfigAlert(msg, type = "warning") {
+      const el = document.getElementById("configAlert");
+      if (!msg) {
+        el.className = "alert";
+        el.textContent = "";
+        return;
+      }
+      el.className = `alert alert-${type} show`;
+      el.textContent = msg;
+    }
+
+    function syncConfigPreview() {
+      const count = parseInt(document.getElementById("cfgCount").value, 10);
+      const topic = document.getElementById("cfgTopic").value;
+      const difficulty = document.getElementById("cfgDifficulty").value;
+      const pool = filterQuestionBank({ topic, difficulty });
+      const summary = document.getElementById("poolSummary");
+      summary.textContent = `Nguồn câu hỏi khớp bộ lọc: ${pool.length} câu / Yêu cầu tạo đề: ${count} câu.`;
+
+      if (pool.length < count) {
+        showConfigAlert(
+          `Không đủ câu hỏi theo điều kiện lọc hiện tại (chỉ có ${pool.length} câu, yêu cầu ${count} câu). Hệ thống không tự tạo câu hỏi giả — hãy giảm số câu hoặc điều chỉnh bộ lọc.`,
+          "warning"
+        );
+      } else {
+        showConfigAlert("");
+      }
+    }
+
+    function updateDashboardStats() {
+      const attemptedCount = progressData.attemptedIds.length;
+      const unattemptedCount = QUESTION_BANK.length - attemptedCount;
+      const wrongCount = progressData.wrongIds.length;
+      const runs = progressData.history.length;
+      const avg = runs > 0
+        ? (progressData.history.reduce((acc, h) => acc + h.score10, 0) / runs).toFixed(2)
+        : "—";
+
+      document.getElementById("statAttempted").textContent = `${attemptedCount} / ${QUESTION_BANK.length}`;
+      document.getElementById("statUnattempted").textContent = `Còn ${unattemptedCount} câu chưa làm`;
+      document.getElementById("statWrong").textContent = String(wrongCount);
+      document.getElementById("statAvg").textContent = runs > 0 ? `${avg} / 10` : "—";
+      document.getElementById("statRuns").textContent = `${runs} lượt hoàn thành`;
+
+      // Practice Quick Buttons state
+      const btnWrong = document.getElementById("btnPracticeWrong");
+      btnWrong.disabled = wrongCount === 0;
+      document.getElementById("wrongModeDesc").textContent = wrongCount > 0
+        ? `Hiện có ${wrongCount} câu từng trả lời sai cần ôn lại`
+        : "Hiện có 0 câu sai — rất tốt!";
+
+      const btnUnatt = document.getElementById("btnPracticeUnattempted");
+      btnUnatt.disabled = unattemptedCount === 0;
+      document.getElementById("unattemptedModeDesc").textContent = unattemptedCount > 0
+        ? `Còn ${unattemptedCount} câu chưa xuất hiện trong các bài đã nộp`
+        : "Bạn đã hoàn thành toàn bộ 87 câu hỏi trong ngân hàng!";
+
+      const btnReplay = document.getElementById("btnReplayLast");
+      if (progressData.history.length > 0) {
+        const last = progressData.history[0];
+        btnReplay.disabled = false;
+        document.getElementById("lastExamDesc").textContent = `Mã đề ${last.examCode} • ${last.total} câu • Điểm gần nhất: ${last.score10}/10`;
+      } else {
+        btnReplay.disabled = true;
+        document.getElementById("lastExamDesc").textContent = "Chưa có đề thi nào được lưu";
+      }
+
+      // Resume Banner
+      const resumeBanner = document.getElementById("resumeBanner");
+      const navExamBtn = document.getElementById("navExamBtn");
+      if (activeSession && !activeSession.submitted) {
+        const answeredCount = Object.keys(activeSession.answers).filter((k) => activeSession.answers[k].length > 0).length;
+        resumeBanner.classList.add("show");
+        document.getElementById("resumeTitle").textContent = `Đang làm dở bài thi — Mã đề ${activeSession.examCode}`;
+        document.getElementById("resumeMeta").textContent = `${activeSession.modeLabel} • Đã chọn ${answeredCount}/${activeSession.items.length} câu • Cấu trúc đề & thời gian vẫn được giữ nguyên.`;
+        navExamBtn.textContent = `Phòng thi (${answeredCount}/${activeSession.items.length})`;
+      } else {
+        resumeBanner.classList.remove("show");
+        navExamBtn.textContent = "Phòng thi";
+      }
+    }
+
+    function discardActiveSession() {
+      if (!confirm("Bạn chắc chắn muốn hủy bài làm đang dở này?")) return;
+      stopTimerLoop();
+      activeSession = null;
+      saveActiveSession();
+      updateDashboardStats();
+      renderExamView();
+    }
+
+    /* ==========================================================================
+       5. KHỞI TẠO ĐỀ THI & CHẾ ĐỘ LUYỆN TẬP
+       ========================================================================== */
+    function checkOverwriteActiveSession() {
+      if (activeSession && !activeSession.submitted) {
+        return confirm(`Bạn đang có đề ${activeSession.examCode} chưa nộp. Tạo đề mới sẽ thay thế phiên hiện tại. Tiếp tục?`);
+      }
+      return true;
+    }
+
+    function startConfiguredExam(timed) {
+      if (!checkOverwriteActiveSession()) return;
+      const count = parseInt(document.getElementById("cfgCount").value, 10);
+      const topic = document.getElementById("cfgTopic").value;
+      const difficulty = document.getElementById("cfgDifficulty").value;
+      const shuffleQuestions = document.getElementById("cfgShuffleQ").checked;
+      const shuffleOptions = document.getElementById("cfgShuffleO").checked;
+      const randomSelection = document.getElementById("cfgRandomPick").checked;
+      const displayMode = document.getElementById("cfgViewStyle").value;
+
+      const pool = filterQuestionBank({ topic, difficulty });
+      const result = buildExamSession({
+        pool,
+        count,
+        shuffleQuestions,
+        shuffleOptions,
+        randomSelection,
+        timed,
+        durationSec: 1800,
+        modeLabel: timed ? "Thi thử 30 phút" : "Luyện đề tự do",
+        displayMode,
+        metaConfig: { count, topic, difficulty, shuffleQuestions, shuffleOptions, randomSelection, timed, durationSec: 1800 }
+      });
+
+      if (result.error) {
+        showConfigAlert(result.error, "danger");
+        return;
+      }
+
+      launchSession(result);
+    }
+
+    function startQuickMode(mode) {
+      if (!checkOverwriteActiveSession()) return;
+      const displayMode = document.getElementById("cfgViewStyle").value;
+      const shuffleQuestions = document.getElementById("cfgShuffleQ").checked;
+      const shuffleOptions = document.getElementById("cfgShuffleO").checked;
+
+      let pool = QUESTION_BANK.slice();
+      let count = 30;
+      let label = "Luyện tập ngẫu nhiên";
+
+      if (mode === "random30") {
+        count = 30;
+        label = "Đề ngẫu nhiên 30 câu";
+      } else if (mode === "wrong") {
+        pool = filterQuestionBank({ sourceIds: progressData.wrongIds });
+        if (pool.length === 0) {
+          showConfigAlert("Hiện không có câu hỏi sai nào để ôn tập.", "info");
+          return;
+        }
+        count = pool.length;
+        label = `Ôn tập câu sai (${count} câu)`;
+      } else if (mode === "unattempted") {
+        const attemptedSet = new Set(progressData.attemptedIds);
+        pool = QUESTION_BANK.filter((q) => !attemptedSet.has(q.id));
+        if (pool.length === 0) {
+          showConfigAlert("Bạn đã làm hết tất cả 87 câu trong ngân hàng!", "info");
+          return;
+        }
+        count = pool.length;
+        label = `Luyện câu chưa làm (${count} câu)`;
+      } else if (mode === "full87") {
+        count = QUESTION_BANK.length;
+        label = "Toàn bộ ngân hàng 87 câu";
+      }
+
+      const session = buildExamSession({
+        pool,
+        count,
+        shuffleQuestions: mode === "random30" ? true : shuffleQuestions,
+        shuffleOptions: mode === "random30" ? true : shuffleOptions,
+        randomSelection: true,
+        timed: false,
+        durationSec: 0,
+        modeLabel: label,
+        displayMode,
+        metaConfig: { quickMode: mode, count, shuffleQuestions, shuffleOptions, timed: false }
+      });
+
+      if (session.error) {
+        showConfigAlert(session.error, "danger");
+        return;
+      }
+
+      launchSession(session);
+    }
+
+    function replayExamFromHistory(index) {
+      const record = progressData.history[index];
+      if (!record || !record.snapshot) return;
+      if (!checkOverwriteActiveSession()) return;
+
+      const session = buildExamSession({
+        exactSnapshot: record.snapshot,
+        fixedExamCode: record.examCode,
+        timed: Boolean(record.timed),
+        durationSec: record.durationSec || 1800,
+        modeLabel: record.modeLabel.replace(" (Làm lại)", ""),
+        displayMode: document.getElementById("cfgViewStyle").value,
+        metaConfig: record.snapshot.config
+      });
+      launchSession(session);
+    }
+
+    function replayLastExam() {
+      if (progressData.history.length > 0) replayExamFromHistory(0);
+    }
+
+    function replayCurrentExam() {
+      if (!activeSession) return;
+      const snapshot = {
+        examCode: activeSession.examCode,
+        config: activeSession.config,
+        items: activeSession.items.map((it) => ({
+          originalId: it.originalId,
+          optionOrder: it.optionOrder.slice()
+        }))
+      };
+      const session = buildExamSession({
+        exactSnapshot: snapshot,
+        fixedExamCode: activeSession.examCode,
+        timed: activeSession.timed,
+        durationSec: activeSession.durationSec || 1800,
+        modeLabel: activeSession.modeLabel.replace(" (Làm lại)", ""),
+        displayMode: activeSession.displayMode,
+        metaConfig: activeSession.config
+      });
+      launchSession(session);
+    }
+
+    function createFreshSimilarExam() {
+      if (!activeSession) return;
+      const cfg = activeSession.config || {};
+      if (cfg.quickMode) {
+        activeSession = null;
+        startQuickMode(cfg.quickMode);
+        return;
+      }
+      const pool = filterQuestionBank({
+        topic: cfg.topic || "ALL",
+        difficulty: cfg.difficulty || "ALL"
+      });
+      const session = buildExamSession({
+        pool,
+        count: cfg.count || activeSession.items.length,
+        shuffleQuestions: cfg.shuffleQuestions !== false,
+        shuffleOptions: cfg.shuffleOptions !== false,
+        randomSelection: cfg.randomSelection !== false,
+        timed: Boolean(cfg.timed),
+        durationSec: cfg.durationSec || 1800,
+        modeLabel: cfg.timed ? "Thi thử 30 phút" : "Luyện đề tự do",
+        displayMode: activeSession.displayMode,
+        metaConfig: cfg
+      });
+      if (!session.error) launchSession(session);
+    }
+
+    function launchSession(session) {
+      stopTimerLoop();
+      activeSession = session;
+      saveActiveSession();
+      document.getElementById("previewCodeBadge").textContent = `Mã đề dự kiến: ${generateExamCode()}`;
+      if (activeSession.timed) startTimerLoop();
+      updateDashboardStats();
+      switchView("exam");
+    }
+
+    /* ==========================================================================
+       6. ĐỒNG HỒ ĐẾM NGƯỢC 30 PHÚT (KHÔNG RESET KHI CHUYỂN CÂU / TẢI LẠI)
+       ========================================================================== */
+    function formatTime(totalSec) {
+      const s = Math.max(0, Math.floor(totalSec));
+      const m = Math.floor(s / 60);
+      const sec = s % 60;
+      return `${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
+    }
+
+    function startTimerLoop() {
+      stopTimerLoop();
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        if (!activeSession || activeSession.submitted || !activeSession.timed) {
+          stopTimerLoop();
+          return;
+        }
+        const left = Math.ceil((activeSession.endTime - Date.now()) / 1000);
+        updateTimerDisplay();
+        if (left <= 0) {
+          stopTimerLoop();
+          finalizeExam(true);
+        }
+      }, 500);
+    }
+
+    function stopTimerLoop() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function updateTimerDisplay() {
+      const el = document.getElementById("examTimer");
+      if (!activeSession) return;
+      if (activeSession.submitted) {
+        const used = activeSession.durationUsedSec != null ? formatTime(activeSession.durationUsedSec) : "—";
+        el.className = "timer-pill";
+        el.textContent = `✓ Đã nộp (${used})`;
+        return;
+      }
+      if (!activeSession.timed) {
+        const elapsed = Math.floor((Date.now() - activeSession.startTime) / 1000);
+        el.className = "timer-pill";
+        el.textContent = `⏱ Tự do • ${formatTime(elapsed)}`;
+        return;
+      }
+      const left = Math.max(0, Math.ceil((activeSession.endTime - Date.now()) / 1000));
+      el.textContent = `⏱ ${formatTime(left)}`;
+      el.className = left <= 300 ? "timer-pill urgent" : "timer-pill";
+    }
+
+    /* ==========================================================================
+       7. RENDER PHÒNG THI & TƯƠNG TÁC LÀM BÀI THỰC THỤ
+       ========================================================================== */
+    function renderExamView() {
+      const emptyEl = document.getElementById("examEmptyState");
+      const wrapEl = document.getElementById("examActiveWrap");
+
+      if (!activeSession) {
+        emptyEl.style.display = "block";
+        wrapEl.style.display = "none";
+        return;
+      }
+      emptyEl.style.display = "none";
+      wrapEl.style.display = "block";
+
+      const total = activeSession.items.length;
+      const answeredCount = activeSession.items.filter((it) => (activeSession.answers[it.originalId] || []).length > 0).length;
+
+      document.getElementById("examCodeDisplay").textContent = `Mã đề: ${activeSession.examCode}`;
+      document.getElementById("examModeLabel").textContent = activeSession.modeLabel;
+      document.getElementById("examProgressLabel").textContent = `Đã làm: ${answeredCount}/${total}`;
+      document.getElementById("paletteCountText").textContent = `${answeredCount}/${total}`;
+      document.getElementById("toggleDisplayBtn").textContent =
+        activeSession.displayMode === "single" ? "Xem toàn bộ đề" : "Xem từng câu";
+
+      // Print header metadata
+      document.getElementById("printTitle").textContent = activeSession.submitted
+        ? `KẾT QUẢ BÀI THI TRẮC NGHIỆM MÔN PHÁP LUẬT — MÃ ĐỀ ${activeSession.examCode}`
+        : `ĐỀ THI TRẮC NGHIỆM MÔN PHÁP LUẬT — MÃ ĐỀ ${activeSession.examCode}`;
+      document.getElementById("printMeta").textContent =
+        `Chế độ: ${activeSession.modeLabel} | Tổng số câu: ${total} | Ngày: ${new Date(activeSession.startTime).toLocaleString("vi-VN")}`;
+
+      updateTimerDisplay();
+
+      // Buttons visibility based on submitted state
+      const isSubmitted = Boolean(activeSession.submitted);
+      document.getElementById("submitExamBtn").style.display = isSubmitted ? "none" : "inline-flex";
+      document.getElementById("sidebarSubmitBtn").style.display = isSubmitted ? "none" : "inline-flex";
+      document.getElementById("sidebarNewExamBtn").style.display = isSubmitted ? "inline-flex" : "none";
+      document.getElementById("sidebarReplayBtn").style.display = isSubmitted ? "inline-flex" : "none";
+      document.getElementById("reviewFilterBar").style.display = isSubmitted ? "flex" : "none";
+
+      // Result Summary
+      const resultWrap = document.getElementById("resultSummaryWrap");
+      let gradeResult = null;
+      if (isSubmitted) {
+        gradeResult = activeSession.gradeResult || gradeExamSession(activeSession);
+        resultWrap.style.display = "block";
+        resultWrap.innerHTML = `
+          <div class="result-banner">
+            <div class="result-top">
+              <div>
+                <div style="font-size:13px; color:var(--text-light); font-weight:700;">KẾT QUẢ CHẤM ĐIỂM CHUẨN (ĐỐI CHIẾU THEO ID GỐC)</div>
+                <div class="score-circle" style="margin-top:4px;">
+                  <span class="score-big">${gradeResult.score10.toFixed(2)}</span>
+                  <span class="score-den">/ 10 điểm</span>
+                </div>
+              </div>
+              <div class="btn-row no-print">
+                <button class="btn btn-indigo btn-sm" onclick="createFreshSimilarExam()">🎲 Tạo đề mới</button>
+                <button class="btn btn-outline btn-sm" onclick="replayCurrentExam()">🔁 Làm lại mã đề ${activeSession.examCode}</button>
+                <button class="btn btn-outline btn-sm" onclick="window.print()">🖨 Xuất PDF kết quả</button>
+              </div>
+            </div>
+            <div class="result-metrics">
+              <div class="metric-pill">
+                <small>Số câu đúng</small>
+                <strong style="color:var(--success);">${gradeResult.correct} / ${gradeResult.total}</strong>
+              </div>
+              <div class="metric-pill">
+                <small>Số câu sai</small>
+                <strong style="color:var(--danger);">${gradeResult.wrong}</strong>
+              </div>
+              <div class="metric-pill">
+                <small>Bỏ trống</small>
+                <strong style="color:var(--warning);">${gradeResult.unanswered}</strong>
+              </div>
+              <div class="metric-pill">
+                <small>Tỷ lệ chính xác</small>
+                <strong>${((gradeResult.correct / gradeResult.total) * 100).toFixed(1)}%</strong>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        resultWrap.style.display = "none";
+        resultWrap.innerHTML = "";
+      }
+
+      renderPalette(gradeResult);
+      renderQuestions(gradeResult);
+    }
+
+    function renderPalette(gradeResult) {
+      const legendEl = document.getElementById("paletteLegend");
+      const gridEl = document.getElementById("paletteGrid");
+      const isSubmitted = Boolean(activeSession.submitted);
+
+      if (!isSubmitted) {
+        legendEl.innerHTML = `
+          <span><i class="dot" style="background:var(--primary);"></i> Đã chọn</span>
+          <span><i class="dot" style="background:var(--surface); border:1px solid var(--border-strong);"></i> Chưa làm</span>
+          <span><i class="dot" style="background:var(--warning);"></i> Đánh dấu</span>
+        `;
+      } else {
+        legendEl.innerHTML = `
+          <span><i class="dot" style="background:var(--success);"></i> Đúng</span>
+          <span><i class="dot" style="background:var(--danger);"></i> Sai</span>
+          <span><i class="dot" style="background:var(--warning);"></i> Bỏ trống</span>
+        `;
+      }
+
+      const detailMap = gradeResult ? new Map(gradeResult.details.map((d) => [d.originalId, d])) : null;
+
+      gridEl.innerHTML = activeSession.items.map((item, idx) => {
+        const classes = ["pal-btn"];
+        if (activeSession.displayMode === "single" && idx === activeSession.currentIndex) classes.push("current");
+        if (!isSubmitted) {
+          if ((activeSession.answers[item.originalId] || []).length > 0) classes.push("answered");
+          if (activeSession.flags[item.originalId]) classes.push("flagged");
+        } else {
+          const st = detailMap.get(item.originalId)?.status || "unanswered";
+          classes.push(`res-${st}`);
+        }
+        return `<button class="${classes.join(" ")}" onclick="jumpToQuestion(${idx})">${item.displayNumber}</button>`;
+      }).join("");
+    }
+
+    function renderQuestions(gradeResult) {
+      const area = document.getElementById("questionRenderArea");
+      const singleNav = document.getElementById("singleNavBar");
+      const isSubmitted = Boolean(activeSession.submitted);
+      const detailMap = gradeResult ? new Map(gradeResult.details.map((d) => [d.originalId, d])) : null;
+
+      let itemsToRender = activeSession.items.slice();
+
+      // Khi đang ở chế độ review kết quả và có lọc
+      if (isSubmitted && activeSession.reviewFilter && activeSession.reviewFilter !== "all") {
+        itemsToRender = itemsToRender.filter((it) => detailMap.get(it.originalId)?.status === activeSession.reviewFilter);
+        singleNav.style.display = "none";
+      } else if (activeSession.displayMode === "single" && !isSubmitted) {
+        itemsToRender = [activeSession.items[activeSession.currentIndex]];
+        singleNav.style.display = "flex";
+        document.getElementById("prevQBtn").disabled = activeSession.currentIndex === 0;
+        document.getElementById("nextQBtn").disabled = activeSession.currentIndex === activeSession.items.length - 1;
+        const currOrigId = activeSession.items[activeSession.currentIndex].originalId;
+        document.getElementById("flagQBtn").textContent = activeSession.flags[currOrigId]
+          ? "🚩 Đã đánh dấu xem lại"
+          : "🚩 Đánh dấu xem lại";
+      } else {
+        singleNav.style.display = "none";
+      }
+
+      if (itemsToRender.length === 0) {
+        area.innerHTML = `<div class="card" style="text-align:center; color:var(--text-light);">Không có câu hỏi nào thuộc nhóm lọc này.</div>`;
+        return;
+      }
+
+      area.innerHTML = itemsToRender.map((item) => {
+        const origQ = QUESTION_BANK_MAP.get(item.originalId);
+        const optMap = new Map(origQ.options.map((o) => [o.id, o]));
+        const selectedIds = activeSession.answers[item.originalId] || [];
+        const detail = detailMap ? detailMap.get(item.originalId) : null;
+
+        // CHẾ ĐỘ LÀM BÀI THỰC THỤ: tuyệt đối không gắn đáp án hay lời giải vào DOM khi chưa nộp bài
+        let statusBadgeHtml = "";
+        if (isSubmitted && detail) {
+          const mapTxt = { correct: "✓ Đúng", wrong: "✕ Sai", unanswered: "• Bỏ trống" };
+          statusBadgeHtml = `<span class="q-status ${detail.status}">${mapTxt[detail.status]}</span>`;
+        }
+
+        const optionsHtml = item.optionOrder.map((optId, posIdx) => {
+          const optObj = optMap.get(optId);
+          const letter = LETTERS[posIdx] || String(posIdx + 1);
+          const isSelected = selectedIds.includes(optId);
+
+          const optClasses = ["option-item"];
+          if (!isSubmitted) {
+            if (isSelected) optClasses.push("selected");
+          } else {
+            optClasses.push("locked");
+            const isCorrectOpt = origQ.correctOptionIds.includes(optId);
+            if (isCorrectOpt) {
+              optClasses.push("reveal-correct");
+            } else if (isSelected && !isCorrectOpt) {
+              optClasses.push("reveal-wrong");
+            }
+          }
+
+          return `
+            <button type="button"
+              class="${optClasses.join(" ")}"
+              ${isSubmitted ? "disabled" : `onclick="selectOption(${item.originalId}, '${optId}')"`}>
+              <span class="opt-letter">${letter}</span>
+              <span>${escapeHtml(optObj.text)}</span>
+            </button>
+          `;
+        }).join("");
+
+        let explanationHtml = "";
+        if (isSubmitted) {
+          const correctLetters = item.optionOrder
+            .map((optId, idx) => (origQ.correctOptionIds.includes(optId) ? LETTERS[idx] : null))
+            .filter(Boolean)
+            .join(", ");
+          explanationHtml = `
+            <div class="explanation-box">
+              <div><strong>Đáp án chuẩn trong đề này: ${correctLetters}</strong> (Đối chiếu <strong>ID gốc: #${origQ.id}</strong> — ${escapeHtml(origQ.topic)})</div>
+              <div style="margin-top:4px;">${escapeHtml(origQ.explanation)}</div>
+            </div>
+          `;
+        }
+
+        const imgHtml = origQ.image
+          ? `<img class="q-img" src="${escapeHtml(origQ.image)}" alt="Hình minh họa câu ${item.displayNumber}" />`
+          : "";
+
+        return `
+          <article class="q-card" id="qcard-${item.displayNumber}">
+            <div class="q-top">
+              <div class="q-num-wrap">
+                <span class="q-badge">Câu ${item.displayNumber}</span>
+                ${isSubmitted ? `<span class="q-tag">ID gốc: #${origQ.id}</span>` : ""}
+                <span class="q-tag">${escapeHtml(origQ.topic)}</span>
+                ${origQ.type === "multi" ? `<span class="q-tag">Chọn nhiều đáp án</span>` : ""}
+              </div>
+              ${statusBadgeHtml}
+            </div>
+            <div class="q-text">${escapeHtml(origQ.question)}</div>
+            ${imgHtml}
+            <div class="options-list">${optionsHtml}</div>
+            ${explanationHtml}
+          </article>
+        `;
+      }).join("");
+    }
+
+    function selectOption(originalId, optionId) {
+      if (!activeSession || activeSession.submitted) return;
+      const origQ = QUESTION_BANK_MAP.get(originalId);
+      const current = activeSession.answers[originalId] || [];
+
+      if (origQ.type === "multi") {
+        // Hỗ trợ đầy đủ câu hỏi nhiều đáp án đúng
+        const next = current.includes(optionId)
+          ? current.filter((id) => id !== optionId)
+          : [...current, optionId];
+        activeSession.answers[originalId] = next;
+      } else {
+        activeSession.answers[originalId] = [optionId];
+      }
+
+      saveActiveSession();
+      renderExamView();
+    }
+
+    function jumpToQuestion(index) {
+      if (!activeSession) return;
+      activeSession.currentIndex = Math.max(0, Math.min(index, activeSession.items.length - 1));
+      saveActiveSession();
+      if (activeSession.displayMode === "single" && !activeSession.submitted) {
+        renderExamView();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        const target = document.getElementById(`qcard-${index + 1}`);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function stepQuestion(delta) {
+      if (!activeSession) return;
+      jumpToQuestion(activeSession.currentIndex + delta);
+    }
+
+    function toggleFlagCurrent() {
+      if (!activeSession || activeSession.submitted) return;
+      const origId = activeSession.items[activeSession.currentIndex].originalId;
+      activeSession.flags[origId] = !activeSession.flags[origId];
+      saveActiveSession();
+      renderExamView();
+    }
+
+    function toggleExamDisplayMode() {
+      if (!activeSession) return;
+      activeSession.displayMode = activeSession.displayMode === "single" ? "all" : "single";
+      saveActiveSession();
+      renderExamView();
+    }
+
+    function setReviewFilter(filterKey) {
+      if (!activeSession || !activeSession.submitted) return;
+      activeSession.reviewFilter = filterKey;
+      document.querySelectorAll("#reviewFilterBar .chip").forEach((c) => {
+        c.classList.toggle("active", c.getAttribute("data-rfilter") === filterKey);
+      });
+      renderQuestions(activeSession.gradeResult);
+    }
+
+    function confirmSubmitExam() {
+      if (!activeSession || activeSession.submitted) return;
+      const total = activeSession.items.length;
+      const answered = activeSession.items.filter((it) => (activeSession.answers[it.originalId] || []).length > 0).length;
+      const missing = total - answered;
+      const msg = missing > 0
+        ? `Bạn còn ${missing}/${total} câu chưa chọn đáp án. Bạn vẫn muốn nộp bài ngay bây giờ?`
+        : `Bạn đã trả lời đủ ${total}/${total} câu. Xác nhận nộp bài và xem kết quả?`;
+      if (!confirm(msg)) return;
+      finalizeExam(false);
+    }
+
+    function finalizeExam(autoSubmitted) {
+      if (!activeSession || activeSession.submitted) return;
+      stopTimerLoop();
+
+      const now = Date.now();
+      activeSession.submitted = true;
+      activeSession.submittedAt = now;
+      activeSession.displayMode = "all";
+      activeSession.reviewFilter = "all";
+      activeSession.durationUsedSec = activeSession.timed
+        ? Math.min(activeSession.durationSec, Math.floor((now - activeSession.startTime) / 1000))
+        : Math.floor((now - activeSession.startTime) / 1000);
+
+      const gradeResult = gradeExamSession(activeSession);
+      activeSession.gradeResult = gradeResult;
+
+      // Cập nhật tiến độ câu đã làm & kho câu sai xuyên suốt nhiều lần thi
+      const attemptedSet = new Set(progressData.attemptedIds);
+      const wrongSet = new Set(progressData.wrongIds);
+
+      gradeResult.details.forEach((d) => {
+        if (d.status !== "unanswered") attemptedSet.add(d.originalId);
+        if (d.status === "wrong") {
+          wrongSet.add(d.originalId);
+        } else if (d.status === "correct") {
+          wrongSet.delete(d.originalId);
+        }
+      });
+
+      progressData.attemptedIds = Array.from(attemptedSet).sort((a, b) => a - b);
+      progressData.wrongIds = Array.from(wrongSet).sort((a, b) => a - b);
+
+      // Lưu lịch sử kèm snapshot cấu trúc đề để có thể "Làm lại đề cũ" chính xác
+      progressData.history.unshift({
+        examCode: activeSession.examCode,
+        modeLabel: activeSession.modeLabel,
+        timed: activeSession.timed,
+        durationSec: activeSession.durationSec,
+        durationUsedSec: activeSession.durationUsedSec,
+        submittedAt: now,
+        total: gradeResult.total,
+        correct: gradeResult.correct,
+        wrong: gradeResult.wrong,
+        unanswered: gradeResult.unanswered,
+        score10: gradeResult.score10,
+        snapshot: {
+          examCode: activeSession.examCode,
+          config: activeSession.config,
+          items: activeSession.items.map((it) => ({
+            originalId: it.originalId,
+            optionOrder: it.optionOrder.slice()
+          }))
+        }
+      });
+      if (progressData.history.length > 50) progressData.history.length = 50;
+
+      saveProgress();
+      saveActiveSession();
+      updateDashboardStats();
+      renderHistoryView();
+      renderExamView();
+
+      if (autoSubmitted) {
+        alert(`Hết thời gian 30 phút! Hệ thống đã tự động nộp bài mã đề ${activeSession.examCode}. Điểm của bạn: ${gradeResult.score10.toFixed(2)} / 10.`);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* ==========================================================================
+       8. NGÂN HÀNG CÂU HỎI & LỊCH SỬ ĐỀ THI
+       ========================================================================== */
+    function toggleBankAnswers() {
+      bankShowAnswers = !bankShowAnswers;
+      document.getElementById("toggleBankAnsBtn").textContent = bankShowAnswers
+        ? "🙈 Ẩn đáp án & lời giải"
+        : "👁 Hiện đáp án & lời giải";
+      renderBankView();
+    }
+
+    function renderBankView() {
+      const keyword = (document.getElementById("bankSearch").value || "").trim().toLowerCase();
+      const topic = document.getElementById("bankTopicFilter").value || "ALL";
+      const area = document.getElementById("bankListArea");
+
+      const filtered = QUESTION_BANK.filter((q) => {
+        if (topic !== "ALL" && q.topic !== topic) return false;
+        if (!keyword) return true;
+        const inQuestion = q.question.toLowerCase().includes(keyword);
+        const inId = String(q.id) === keyword || q.code.toLowerCase().includes(keyword);
+        const inOpt = q.options.some((o) => o.text.toLowerCase().includes(keyword));
+        return inQuestion || inId || inOpt;
+      });
+
+      if (filtered.length === 0) {
+        area.innerHTML = `<div class="card" style="text-align:center; color:var(--text-light);">Không tìm thấy câu hỏi phù hợp.</div>`;
+        return;
+      }
+
+      area.innerHTML = filtered.map((q) => {
+        const optsHtml = q.options.map((o, idx) => {
+          const isCorrect = q.correctOptionIds.includes(o.id);
+          const cls = bankShowAnswers && isCorrect ? "option-item locked reveal-correct" : "option-item locked";
+          return `
+            <div class="${cls}">
+              <span class="opt-letter">${LETTERS[idx]}</span>
+              <span>${escapeHtml(o.text)}</span>
+            </div>
+          `;
+        }).join("");
+
+        const expHtml = bankShowAnswers
+          ? `<div class="explanation-box"><strong>Giải thích:</strong> ${escapeHtml(q.explanation)}</div>`
+          : "";
+
+        return `
+          <article class="q-card">
+            <div class="q-top">
+              <div class="q-num-wrap">
+                <span class="q-badge">Câu ${q.id}</span>
+                <span class="q-tag">ID gốc: #${q.id}</span>
+                <span class="q-tag">${escapeHtml(q.topic)}</span>
+              </div>
+            </div>
+            <div class="q-text">${escapeHtml(q.question)}</div>
+            <div class="options-list">${optsHtml}</div>
+            ${expHtml}
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderHistoryView() {
+      const container = document.getElementById("historyContainer");
+      if (progressData.history.length === 0) {
+        container.innerHTML = `<p style="color:var(--text-light); text-align:center; padding:24px 0;">Chưa có lịch sử làm bài. Hãy bắt đầu một đề thi ngẫu nhiên!</p>`;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Mã đề</th>
+                <th>Chế độ</th>
+                <th>Thời gian nộp</th>
+                <th>Kết quả</th>
+                <th>Điểm (Thang 10)</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${progressData.history.map((h, idx) => `
+                <tr>
+                  <td><span class="code-pill">${escapeHtml(h.examCode)}</span></td>
+                  <td>${escapeHtml(h.modeLabel)}</td>
+                  <td>${new Date(h.submittedAt).toLocaleString("vi-VN")}</td>
+                  <td>
+                    <span style="color:var(--success); font-weight:700;">${h.correct} đúng</span> /
+                    <span style="color:var(--danger); font-weight:700;">${h.wrong} sai</span> /
+                    <span>${h.unanswered} trống</span>
+                  </td>
+                  <td><strong style="font-size:15px; color:var(--primary);">${h.score10.toFixed(2)}</strong></td>
+                  <td>
+                    <button class="btn btn-outline btn-sm" onclick="replayExamFromHistory(${idx})">🔁 Làm lại đề này</button>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function clearWrongList() {
+      if (progressData.wrongIds.length === 0) return;
+      if (!confirm("Xóa toàn bộ danh sách câu hỏi đã làm sai?")) return;
+      progressData.wrongIds = [];
+      saveProgress();
+      updateDashboardStats();
+    }
+
+    function clearHistory() {
+      if (progressData.history.length === 0) return;
+      if (!confirm("Xóa toàn bộ lịch sử các lượt làm bài?")) return;
+      progressData.history = [];
+      saveProgress();
+      updateDashboardStats();
+      renderHistoryView();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // Khởi chạy hệ thống
+    document.addEventListener("DOMContentLoaded", initApp);
+  </script>
+</body>
+</html>
